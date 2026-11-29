@@ -78,8 +78,10 @@ The web app needs no build — open `index.html` or serve the folder.
 ## 📁 Structure
 
 ```
-index.html        the desktop app (UI, builder, prompt data)
-i18n.js           the shared dictionary — 10 languages, 489 keys
+index.html        the desktop page (markup only)
+desktop.js        the desktop UI
+core.js           the prompt engine and its data, shared with mobile/
+i18n.js           the shared dictionary — 10 languages, 522 keys
 themes.css        the two themes
 main.js           the Electron entry point
 skills.js         the skills library — 105 skills in six shelves
@@ -87,10 +89,14 @@ commands.js       the slash-command library — 93 commands for eight programs
 bests.js          the capability rankings and their sources
 anim.js           the Lottie animations
 lottie.min.js     the Lottie player
-mobile/           the phone PWA (index.html, app.js, data.js, sw.js, manifest)
+mobile/           the phone PWA (index.html, ui.js, core.js copy, sw.js, manifest)
 build/            the icon, the social preview and the build tools
 dist/             the built installers
 ```
+
+Before and after a change to the engine, run `npm run golden`: it builds every
+preset in three languages on both apps and compares the result with `build/golden/`. Run it
+with `npm run golden -- --update` only when a change to the prompt text is intended.
 
 `mobile/` keeps its own copy of the shared libraries so the phone PWA works when the folder is
 deployed on its own — run `npm run sync` after changing any of them.

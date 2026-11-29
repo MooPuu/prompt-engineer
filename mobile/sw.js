@@ -1,17 +1,18 @@
 /* Prompt Engineer — mobile service worker (offline support) */
-const CACHE = 'pe-mobile-5f2c4b44';
+const CACHE = 'pe-mobile-2611291b';
 const ASSETS = [
   './',
   './index.html',
   './mobile.css',
-  './app.js',
+  './ui.js',
   './lottie.min.js',
   './skills.js',
   './commands.js',
   './bests.js',
   './anim.js',
   './i18n.js',
-  './data.js',
+  './core.js',
+  './icons.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -57,25 +58,18 @@ self.addEventListener('fetch', e => {
       return;
     }
 
-    /* assets: cache first (ignoring the ?v= cache-buster), revalidate in background */
+    /* assets: matched on the full URL, ?v= included. index.html (always fresh)
+       names the version it needs, so after an update an old cached script can
+       never run next to the new core.js. The query-less precache is only the
+       offline fallback. */
     e.respondWith(
-      caches.match(req, { ignoreSearch: true }).then(hit => {
-        const net = fetch(new Request(req, { cache: 'no-cache' })).then(res => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            const copy = res.clone();
-            /* Store under the query-less key and drop the versioned one, so a
-               single entry per asset can never shadow a newer build. Without
-               this the cache held both "./app.js" and "./app.js?v=2.2", and the
-               ignoreSearch lookup always matched the older query-less entry. */
-            const clean = new Request(url.origin + url.pathname);
-            caches.open(CACHE)
-              .then(c => Promise.all([c.delete(req), c.put(clean, copy)]))
-              .catch(() => {});
-          }
-          return res;
-        }).catch(() => hit);
-        return hit || net;
-      })
+      caches.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match(req, { ignoreSearch: true })))
     );
     return;
   }

@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const asarPath = path.join(root, 'dist', 'win-unpacked', 'resources', 'app.asar');
 
-const html = asar.extractFile(asarPath, 'index.html').toString('utf8');
+/* the script moved to core.js (engine) and desktop.js (UI): read all three as one page */
+const html = asar.extractFile(asarPath, 'index.html').toString('utf8') + '\n' + asar.extractFile(asarPath, 'core.js').toString('utf8')
+  + '\n' + asar.extractFile(asarPath, 'desktop.js').toString('utf8');
 const i18nRaw = asar.extractFile(asarPath, 'i18n.js').toString('utf8');
 const css = asar.extractFile(asarPath, 'themes.css').toString('utf8');
 const main = asar.extractFile(asarPath, 'main.js').toString('utf8');

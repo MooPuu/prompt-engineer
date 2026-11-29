@@ -248,7 +248,7 @@ html[dir="rtl"] .drawer{left:auto;right:0;transform:translateX(102%)}
 .hero .h-stat{background:var(--hero-stat);border:1px solid var(--hero-stat-b);
   border-radius:13px;padding:8px 6px;text-align:center}
 .hero .h-stat b{display:block;font-size:15.5px;font-weight:800;line-height:1.2}
-.hero .h-stat span{font-size:10.5px;opacity:1}
+.hero .h-stat span{font-size:11px;opacity:1}
 
 /* ---------------- Quick actions ---------------- */
 .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 2px 4px}
@@ -359,7 +359,7 @@ html[dir="rtl"] .tg.on .sw::after{transform:translateX(-18px)}
 .out-h{display:flex;align-items:center;gap:8px;padding:13px 14px;border-bottom:1px solid var(--line);
   background:var(--card)}
 .out-h b{font-size:14.5px;font-weight:800;flex:1}
-.tag{font-size:10.5px;font-weight:800;background:var(--grad);color:#fff;padding:3px 9px;border-radius:999px}
+.tag{font-size:11px;font-weight:800;background:var(--grad);color:#fff;padding:3px 9px;border-radius:999px}
 pre.out-p{
   margin:0;padding:14px;max-height:330px;overflow:auto;font-size:13px;line-height:1.75;
   font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -460,7 +460,7 @@ pre.out-p{
 .bnav .bn-ic{
   width:38px;height:30px;border-radius:12px;display:grid;place-items:center;font-size:17px;transition:.18s;
 }
-.bnav .bn-t{font-size:10.5px;font-weight:800;line-height:1.2}
+.bnav .bn-t{font-size:11px;font-weight:800;line-height:1.2}
 .bnav button.active{color:var(--primary)}
 .bnav button.active .bn-ic{background:var(--blue-soft)}
 .bnav button:active{transform:scale(.95)}
@@ -629,7 +629,7 @@ html[data-theme="dark"] .bnav{
 .skill-btn.on{background:var(--primary);color:#fff;border-color:transparent}
 .skill.cmd .skill-t code{
   display:block;margin-top:6px;font-family:'JetBrains Mono',ui-monospace,monospace;
-  font-size:10.8px;color:var(--primary);background:var(--blue-soft);
+  font-size:11px;color:var(--primary);background:var(--blue-soft);
   border-radius:8px;padding:5px 8px;word-break:break-word;direction:ltr;text-align:left
 }
 .skill.cmd.big{border-color:var(--primary);background:var(--blue-soft)}
@@ -645,7 +645,7 @@ html[data-theme="dark"] .bnav{
 .hhead{display:flex;align-items:center;gap:8px}
 .hitem .ht{flex:1;min-width:0;font-size:13.2px;font-weight:800;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hitem .hm{font-size:10.5px;color:var(--muted);flex:0 0 auto}
+.hitem .hm{font-size:11px;color:var(--muted);flex:0 0 auto}
 .hbody{
   display:none;margin-top:8px;font-size:11.8px;color:var(--muted);line-height:1.6;
   white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto
@@ -702,7 +702,7 @@ html[dir="ltr"] .hero .hero-anim{left:30%;right:auto}
 .best-d{font-size:11.6px;color:var(--muted);line-height:1.55;margin-top:2px}
 .best-w{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .best-badge{
-  font-size:9.6px;font-weight:900;letter-spacing:.4px;padding:2px 7px;border-radius:99px;
+  font-size:11px;font-weight:900;letter-spacing:.4px;padding:2px 7px;border-radius:99px;
   background:var(--primary);color:#fff;text-transform:uppercase
 }
 .best-w b{font-size:12.6px;font-weight:800;color:var(--ink)}
@@ -712,7 +712,7 @@ html[dir="ltr"] .hero .hero-anim{left:30%;right:auto}
   flex:0 0 auto;align-self:center;font-size:11px;font-weight:800;color:var(--primary);
   text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:5px 9px
 }
-.best-foot{font-size:10.6px;color:var(--muted);text-align:center;margin-top:12px}
+.best-foot{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
 
 /* the skills that fit the prompt */
 .skill.hit{border-color:var(--acc);background:var(--acc-soft)}
@@ -725,7 +725,7 @@ html[dir="ltr"] .hero .hero-anim{left:30%;right:auto}
   background:var(--surface2);border:1px solid var(--stroke);font-size:12px;color:var(--muted)
 }
 .tok-banner .tok-i b{color:var(--txt);font-weight:800;font-size:12.5px}
-.tok-banner .tok-note{margin-inline-start:auto;font-size:10.8px;opacity:.85}
+.tok-banner .tok-note{margin-inline-start:auto;font-size:11px;opacity:.85}
 
 /* the suggestions */
 .sug-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
@@ -734,7 +734,7 @@ html[dir="ltr"] .hero .hero-anim{left:30%;right:auto}
   background:var(--surface2);border:1px solid var(--stroke)
 }
 .sug-badge{
-  flex:0 0 auto;font-size:9.4px;font-weight:900;letter-spacing:.3px;padding:3px 8px;border-radius:99px;
+  flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.3px;padding:3px 8px;border-radius:99px;
   background:var(--blue-soft);color:var(--primary);text-transform:uppercase;margin-top:1px
 }
 .sug-cmd .sug-badge{background:rgba(16,185,129,.14);color:#0e9f6e}
@@ -774,14 +774,14 @@ html[dir="ltr"] .hero .hero-anim{left:30%;right:auto}
 .sug-btn.primary{background:var(--primary);color:#fff;border-color:transparent}
 .sug-btn.primary:hover{color:#fff;filter:brightness(1.06)}
 .sug-open{margin-top:12px;padding-top:10px;border-top:1px dashed var(--stroke)}
-.sug-open-h{font-size:10.6px;font-weight:900;color:var(--muted);letter-spacing:.4px;margin-bottom:7px;text-transform:uppercase}
+.sug-open-h{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.4px;margin-bottom:7px;text-transform:uppercase}
 .sug-open-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--stroke)}
 .sug-open-row:last-child{border-bottom:0}
 .sug-open-row b{font-size:12.2px;font-weight:800;color:var(--txt)}
 .sug-open-row>span:not(.sug-open-links){font-size:11px;color:var(--muted);flex:1;min-width:140px}
 .sug-open-links{display:flex;gap:6px;margin-inline-start:auto}
 .sug-open-links a{
-  font-size:10.6px;font-weight:800;color:var(--primary);text-decoration:none;
+  font-size:11px;font-weight:800;color:var(--primary);text-decoration:none;
   border:1px solid var(--line);border-radius:8px;padding:3px 8px
 }
 .sug-open-links a:hover{border-color:var(--primary)}
@@ -807,3 +807,97 @@ html[dir="ltr"] .hero .hero-anim{left:30%;right:auto}
 .di{width:1.05em;height:1.05em;flex:0 0 auto}
 .chips label .di{width:1.15em;height:1.15em}
 .tpl-item .di{width:1.2em;height:1.2em}
+
+/* =====================================================================
+   Liquid Glass layer (iOS 26 style), same as the desktop themes.css:
+   a drifting colour wallpaper behind translucent, light-edged glass.
+   html:root raises specificity over the html[data-theme="dark"] rules.
+   ===================================================================== */
+:root{
+  --lg-fill:rgba(255,255,255,.45); --lg-fill2:rgba(255,255,255,.62);
+  --lg-edge:rgba(255,255,255,.75); --lg-hi:rgba(255,255,255,.95);
+  --lg-blur:blur(24px) saturate(180%);
+  --lg-shadow:0 8px 26px rgba(30,40,90,.14), inset 0 1px 0 var(--lg-hi);
+  --card:rgba(255,255,255,.45); --surface2:rgba(255,255,255,.5); --field-bg:rgba(255,255,255,.55);
+  --bg2:rgba(255,255,255,.35); --line:rgba(255,255,255,.7); --line-soft:rgba(255,255,255,.6);
+  --bar:rgba(255,255,255,.4); --nav-bg:rgba(255,255,255,.45); --app-bg:transparent;
+}
+html[data-theme="dark"]{
+  --lg-fill:rgba(255,255,255,.07); --lg-fill2:rgba(255,255,255,.12);
+  --lg-edge:rgba(255,255,255,.18); --lg-hi:rgba(255,255,255,.28);
+  --lg-shadow:0 8px 28px rgba(0,0,0,.35), inset 0 1px 0 var(--lg-hi);
+  --card:rgba(255,255,255,.07); --surface2:rgba(255,255,255,.09); --field-bg:rgba(0,0,0,.22);
+  --bg2:rgba(0,0,0,.2); --line:rgba(255,255,255,.14); --line2:rgba(255,255,255,.2); --line-soft:rgba(255,255,255,.1);
+  --bar:rgba(20,24,40,.35); --nav-bg:rgba(20,24,40,.4); --app-bg:transparent;
+}
+html:root body{background:#dfe6f7}
+html[data-theme="dark"]:root body{background:#0a0c1c}
+html:root body::before{
+  inset:-20%;
+  background:
+    radial-gradient(38% 42% at 18% 22%, #4f6bff 0, transparent 70%),
+    radial-gradient(34% 38% at 82% 18%, #b04fff 0, transparent 70%),
+    radial-gradient(40% 44% at 72% 82%, #ff5fa2 0, transparent 70%),
+    radial-gradient(36% 40% at 20% 85%, #22c8d8 0, transparent 70%);
+  opacity:.45;filter:blur(40px);animation:lg-drift 28s ease-in-out infinite alternate;
+}
+html[data-theme="dark"]:root body::before{opacity:.55}
+@keyframes lg-drift{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  50%{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}
+  100%{transform:translate3d(-4%,3%,0) rotate(-6deg) scale(1.02)}
+}
+@media (prefers-reduced-motion:reduce){html:root body::before{animation:none}}
+
+html:root .scard,html:root .card,html:root .out,html:root .pcard,html:root .ai-card,html:root .tpl-panel,
+html:root .best,html:root .skill,html:root .sug-item,html:root .drawer,html:root .appbar,html:root .bnav{
+  background:var(--lg-fill);border:1px solid var(--lg-edge);box-shadow:var(--lg-shadow);
+  -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+}
+html:root .appbar{border-width:0 0 1px;background:var(--bar)}
+html:root .bnav{background:var(--nav-bg);border-radius:999px}
+html:root .out-p{background:var(--bg2)}
+html:root .btn,html:root .chips label,html:root .tpl-btn,html:root .icon-btn,html:root .theme-btn,html:root .sug-btn,html:root .skill-btn{
+  border-radius:999px;border:1px solid var(--lg-edge);
+  box-shadow:inset 0 1px 0 var(--lg-hi), 0 3px 10px rgba(0,0,0,.12);
+}
+/* plain controls only: coloured variants keep their own fill */
+html:root .btn:not(.primary):not(.pink),html:root .chips input:not(:checked) + label,html:root .tpl-btn,html:root .icon-btn,
+html:root .theme-btn,html:root .sug-btn:not(.primary),html:root .skill-btn:not(.on){background:var(--lg-fill2)}
+html:root .bnav{bottom:10px;width:min(460px,calc(100% - 20px));padding-bottom:8px;margin-bottom:env(safe-area-inset-bottom)}
+html:root input,html:root textarea,html:root select{border-radius:16px;background:var(--field-bg);border-color:var(--line)}
+html:root .toast{border-radius:999px}
+/* the score ring centre stays solid, or the gauge colour bleeds under its label */
+html:root .ring .inner{background:#f7f9fe;padding:12px}
+html[data-theme="dark"]:root .ring .inner{background:#141a2b}
+
+/* ---------------- Keyboard focus ---------------- */
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
+
+/* ---------------- Tablets: a wider column instead of a phone strip ---------------- */
+@media (min-width:768px){
+  .app{max-width:760px}
+  html:root .bnav{width:min(720px,calc(100% - 40px))}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+
+/* ---------------- Reduce transparency (slow GPUs) ---------------- */
+html[data-glass="off"] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-glass="off"] body::before{animation:none}
+html[data-glass="off"]:root .scard,html[data-glass="off"]:root .card,html[data-glass="off"]:root .out,html[data-glass="off"]:root .pcard,
+html[data-glass="off"]:root .drawer,html[data-glass="off"]:root .appbar,html[data-glass="off"]:root .bnav{background:#ffffff}
+html[data-glass="off"][data-theme="dark"]:root .scard,html[data-glass="off"][data-theme="dark"]:root .card,html[data-glass="off"][data-theme="dark"]:root .out,
+html[data-glass="off"][data-theme="dark"]:root .pcard,html[data-glass="off"][data-theme="dark"]:root .drawer,
+html[data-glass="off"][data-theme="dark"]:root .appbar,html[data-glass="off"][data-theme="dark"]:root .bnav{background:#141a2b}
+
+/* ---------------- Library, open in tool ---------------- */
+.lib-bar{display:flex;gap:8px;margin:10px 0}
+.lib-bar input{flex:1;min-width:0}
+.lib-data{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
+.lib-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.lib-item .ht{flex:1 1 100%;font-weight:700}
+.lib-item .hm{margin-inline-end:auto}
+.lib-pin[aria-pressed="true"]{color:var(--amber)}
+.open-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.open-tools .btn{flex:1 1 auto}

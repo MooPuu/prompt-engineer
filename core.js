@@ -1,5 +1,12 @@
-// Shared data extracted verbatim from ../index.html (desktop app) - do not edit by hand.
-// Contains: TONE, FMT, LEN_AR, LEN_EN, PRESETS, AI_TOOLS
+/* =========================================================================
+   Prompt Engineer - core engine, shared by the desktop app (index.html)
+   and the mobile app (mobile/index.html). No DOM work happens here at load.
+   It reads the app's own globals at call time: LANG, t, tx, FLAGS,
+   TARGET_MODEL, MANUAL_VARS, ADDED_SKILLS, CURRENT and readV().
+   Edit it here; build/sync-mobile.mjs copies it into mobile/.
+   ========================================================================= */
+
+/* ================= Tonal / format maps ================= */
 const TONE = {
   pro:['احترافي ورسمية','professional and formal'],
   friendly:['ودّي وقريب','friendly and approachable'],
@@ -89,6 +96,7 @@ const LEN_AR={short:'100–150 كلمة (مختصر دون حشو)',medium:'300�
 
 const LEN_EN={short:'100–150 words, concise with no filler',medium:'300–500 words',long:'600–1000 words',deep:'comprehensive and detailed with no length cap'};
 
+/* ================= Presets ================= */
 const PRESETS = [
 {name:['مقال/محتوى','Article / Content'],cat:'writing', set:{
   task:['اكتب لي محتوى [الموضوع] وجعل القارئ لا يستطيع التوقف قبل النهاية','Write me content about [topic] that the reader cannot stop before the end'],
@@ -96,7 +104,7 @@ const PRESETS = [
   audience:['قراء مهتمون بموضوع المقال','Readers interested in this topic'],
   tone:['pro'], fmt:['md'], length:'long',
   constraints:['ابدأ بجملة خطاف قوية\nاستخدم عناوين فرعية واضحة\nأضف أمثلة واقعية من الحياة\nاختم بخلاصة عملية ودعوة لاتخاذ إجراء',
-               'Start with a strong hook\nUse clear subheadings\nAdd real-life examples\nEnd with an actionable takeaway'],
+'Start with a strong hook\nUse clear subheadings\nAdd real-life examples\nEnd with an actionable takeaway'],
   avoid:['لا تستخدم مقدمات مكررة مثل "في عالم اليوم"\nلا تختلق إحصاءات أو مصادر\nلا تطنب في المديح',
          'No clichéd intros like "In today\'s world"\nNever invent statistics or sources\nNo empty praise'],
   flags:{ask:true,self:true}}},
@@ -106,7 +114,7 @@ const PRESETS = [
   audience:['مطوّرون يصونون الكود','Developers who will maintain the code'],
   tone:['sci'], fmt:['code','md'], length:'medium',
   constraints:['اشرح المنهجية أولًا بإيجاز ثم قدّم الكود\nاكتب تعليقات توضيحية داخل الكود\nاذكر المكتبات المستخدمة\nاقترح اختبارات للدالة',
-               'Briefly explain the approach, then give the code\nAdd clarifying comments in the code\nList the libraries used\nSuggest tests for the function'],
+'Briefly explain the approach, then give the code\nAdd clarifying comments in the code\nList the libraries used\nSuggest tests for the function'],
   avoid:['لا تعطِ كودًا غير مُختبَر نظريًا\nلا تتجاهل معالجة الأخطاء\nلا تستخدم مكتبات متوقفة عن الدعم',
          'Do not return theoretically untested code\nDo not skip error handling\nNo deprecated libraries'],
   flags:{ask:true,cot:true,self:true}}},
@@ -116,7 +124,7 @@ const PRESETS = [
   audience:['فريق الإدارة وصناع القرار','Leadership and decision makers'],
   tone:['sci'], fmt:['md','table'], length:'medium',
   constraints:['اعرض الأرقام في جدول تجميعي\nاستخرج 3 رؤى رئيسية مع تفسير كل منها\nميّز بين الارتباط والسببية\nاختم بتوصيات قابلة للتنفيذ',
-               'Present the numbers in a summary table\nExtract 3 key insights and explain each\nDistinguish correlation from causation\nEnd with actionable recommendations'],
+'Present the numbers in a summary table\nExtract 3 key insights and explain each\nDistinguish correlation from causation\nEnd with actionable recommendations'],
   avoid:['لا تخلط بين المتوسط والوسيط\nلا تقدم استنتاجات بلا دليل',
          'Do not confuse mean with median\nNo conclusions without evidence'],
   flags:{ask:true,cot:true,self:true}}},
@@ -126,7 +134,7 @@ const PRESETS = [
   audience:['عملاء محتملون لا يعرفون المنتج','Potential customers who do not know the product'],
   tone:['sales'], fmt:['bullets'], length:'medium',
   constraints:['ابدأ بمشكلة العميل وليس بالمنتج\nاستخدم إثباتًا اجتماعيًا أو رقمًا داعمًا\nاكتب 3 نسخ إعلانية بطول مختلف\nأضف CTA واضحًا',
-               'Start with the customer problem, not the product\nUse social proof or a supporting number\nWrite 3 ad variants of different lengths\nAdd a clear CTA'],
+'Start with the customer problem, not the product\nUse social proof or a supporting number\nWrite 3 ad variants of different lengths\nAdd a clear CTA'],
   avoid:['لا تستخدم وعودًا مبالغًا فيها\nلا تستخدم عبارات فارغة مثل "جودة عالية"',
          'No exaggerated promises\nNo empty phrases like "high quality"'],
   flags:{self:true,few:true}}},
@@ -136,7 +144,7 @@ const PRESETS = [
   audience:['قارئ يريد الفكرة خلال دقيقة','A reader who wants the idea in one minute'],
   tone:['concise'], fmt:['bullets','md'], length:'short',
   constraints:['لخّص في 5 نقاط كحد أقصى\nحافظ على المصطلحات الأساسية\nأضف سطرًا واحدًا للخلاصة في الأعلى',
-               'Summarize in at most 5 bullet points\nKeep the key terms\nAdd a one-line takeaway at the top'],
+'Summarize in at most 5 bullet points\nKeep the key terms\nAdd a one-line takeaway at the top'],
   avoid:['لا تضف آراءك الشخصية\nلا تكرر نفس الفكرة بصياغات مختلفة',
          'Do not add personal opinions\nDo not repeat the same idea in different words'],
   flags:{ask:true,self:true}}},
@@ -146,7 +154,7 @@ const PRESETS = [
   audience:['مبتدئ يريد خطة واقعية قابلة للتنفيذ','A beginner wanting a realistic, doable plan'],
   tone:['edu'], fmt:['table','md'], length:'long',
   constraints:['قسّم الخطة إلى مراحل زمنية واضحة\nحدد مدة كل مرحلة ومخرجها\nأضف معيار نجاح لكل مرحلة\nأضف بديلًا في حال تعذر الالتزام',
-               'Split the plan into clear time phases\nSet the duration and output of each phase\nAdd a success criterion per phase\nAdd a fallback if the schedule slips'],
+'Split the plan into clear time phases\nSet the duration and output of each phase\nAdd a success criterion per phase\nAdd a fallback if the schedule slips'],
   avoid:['لا تعطِ جدولًا غير واقعي\nلا تترك مرحلة بلا مخرج ملموس',
          'No unrealistic schedule\nNo phase without a tangible output'],
   flags:{ask:true,cot:true,self:true}}},
@@ -156,7 +164,7 @@ const PRESETS = [
   audience:['قارئ أصلي في اللغة الهدف','A native reader of the target language'],
   tone:['pro'], fmt:['para'], length:'medium',
   constraints:['ترجم المعنى لا الكلمات\nحافظ على نبرة النص الأصلية\nوضّح أي تمثيل ثقافي غير مفهوم',
-               'Translate meaning, not words\nKeep the tone of the original\nClarify cultural references that do not carry over'],
+'Translate meaning, not words\nKeep the tone of the original\nClarify cultural references that do not carry over'],
   avoid:['لا تترجم الأسماء والعلامات التجارية\nلا تضف معلومات غير موجودة',
          'Do not translate proper names or brands\nDo not add missing information'],
   flags:{ask:true,self:true}}},
@@ -166,7 +174,7 @@ const PRESETS = [
   audience:['زميل أو عميل مشغول يريد الخلاصة أولًا','A busy colleague or client who wants the point first'],
   tone:['pro','concise'], fmt:['email','para'], length:'short',
   constraints:['ابدأ بهدف الرسالة في السطر الأول\nاجعل طلباتك في نقاط مرقّمة\nاختم بخطوة تالية واحدة واضحة\nحافظ على أقل من 150 كلمة',
-               'Open with the purpose in the first line\nPut your asks in numbered bullets\nEnd with one clear next step\nKeep it under 150 words'],
+'Open with the purpose in the first line\nPut your asks in numbered bullets\nEnd with one clear next step\nKeep it under 150 words'],
   avoid:['لا تطبل بلا داعٍ\nلا تكتب فقرات طويلة','No flattery without reason\nNo long paragraphs'],
   flags:{ask:true,self:true,direct:true}}},
 {name:['منشور سوشيال ميديا','Social media post'],cat:'marketing', set:{
@@ -175,7 +183,7 @@ const PRESETS = [
   audience:['متابعون يمرّون بسرعة في الخلاصة','Followers scrolling fast in the feed'],
   tone:['creative','friendly'], fmt:['bullets'], length:'short',
   constraints:['اكتب 3 نسخ: طويلة، متوسطة، قصيرة\nأضف هاشتاقات مناسبة (5–8)\nابدأ بخطاف في أول سطر\nأضف CTA واضحًا',
-               'Write 3 variants: long, medium, short\nAdd 5–8 relevant hashtags\nHook the reader in line one\nAdd a clear CTA'],
+'Write 3 variants: long, medium, short\nAdd 5–8 relevant hashtags\nHook the reader in line one\nAdd a clear CTA'],
   avoid:['لا تستخدم أكثر من 8 هاشتاقات\nلا تشتّت الرسالة','No more than 8 hashtags\nNo mixed message'],
   flags:{self:true,alts:true}}},
 {name:['سكربت فيديو','Video script'],cat:'media', set:{
@@ -184,7 +192,7 @@ const PRESETS = [
   audience:['مشاهد لا يتجاوز الثواني الأولى','A viewer who does not survive the first seconds'],
   tone:['creative','playful'], fmt:['script'], length:'medium',
   constraints:['صيغة: خطاف / محتوى / CTA\nاكتب تعليمات المشهد بين قوسين\nجمل قصيرة تناسب القراءة الصوتية\nحدد الزمن التقريبي لكل قسم',
-               'Format: hook / content / CTA\nPut stage directions in brackets\nShort sentences suited for voice-over\nAdd approximate timing per section'],
+'Format: hook / content / CTA\nPut stage directions in brackets\nShort sentences suited for voice-over\nAdd approximate timing per section'],
   avoid:['لا تبدأ بمقدمة طويلة\nلا تكتب نصًا يصعب نطقه','No long intro\nNo tongue-twisting lines'],
   flags:{ask:true,cot:false,self:true}}},
 {name:['توليد أفكار','Brainstorm'],cat:'productivity', set:{
@@ -193,7 +201,7 @@ const PRESETS = [
   audience:['فريق يحتاج قرارات لا قوائم طويلة','A team that needs decisions, not long lists'],
   tone:['creative','optimistic'], fmt:['bullets','table'], length:'medium',
   constraints:['ولّد 10 أفكار على الأقل مع تقييم جدوى 1–5\nصنّفها: سريعة / متوسطة / طويلة المدى\nاختر أفضل 3 وبرّر اختيارك',
-               'Generate at least 10 ideas rated 1–5 for feasibility\nGroup them: quick / medium / long-term\nPick the best 3 and justify'],
+'Generate at least 10 ideas rated 1–5 for feasibility\nGroup them: quick / medium / long-term\nPick the best 3 and justify'],
   avoid:['لا تكرر الفكرة نفسها بصياغات\nلا تبالغ في التقييم','No rephrased duplicates\nNo inflated ratings'],
   flags:{cot:true,balanced:true,self:true}}},
 {name:['تحليل منافسين','Competitor analysis'],cat:'marketing', set:{
@@ -202,7 +210,7 @@ const PRESETS = [
   audience:['صاحب عمل يريد قرارًا لا تقريرًا','A business owner who wants a decision, not a report'],
   tone:['sci','doc'], fmt:['table','md'], length:'long',
   constraints:['قارن في جدول: الأسعار، المزايا، الجمهور، نقاط الضعف\nاستخرج 3 فجوات يمكنك استغلالها\nاختم بخطة تميّز قابلة للتنفيذ',
-               'Compare in a table: pricing, strengths, audience, weaknesses\nExtract 3 gaps you can exploit\nEnd with an executable differentiator plan'],
+'Compare in a table: pricing, strengths, audience, weaknesses\nExtract 3 gaps you can exploit\nEnd with an executable differentiator plan'],
   avoid:['لا تفترض أرقامًا غير مؤكدة\nلا تتحيز لطرف','No unverified numbers\nNo bias toward one side'],
   flags:{ask:true,sources:true,alts:true}}},
 {name:['أوصاف منتجات SEO','Product descriptions'],cat:'marketing', set:{
@@ -211,7 +219,7 @@ const PRESETS = [
   audience:['متسوّق متردد يقارن قبل الشراء','A hesitant shopper comparing before buying'],
   tone:['sales','friendly'], fmt:['para','bullets'], length:'medium',
   constraints:['عنوان فرعي + فقرة + 4 نقاط مزايا + سطر CTA\nادمج الكلمات المفتاحية بشكل طبيعي\nاخاطب الفائدة لا الصفة',
-               'Subheadline + paragraph + 4 benefit bullets + CTA line\nWork keywords in naturally\nSell the benefit, not the feature'],
+'Subheadline + paragraph + 4 benefit bullets + CTA line\nWork keywords in naturally\nSell the benefit, not the feature'],
   avoid:['لا تبالغ في الوعود\nلا تكرر الكلمة المفتاحية','No exaggerated promises\nNo keyword stuffing'],
   flags:{self:true,direct:true}}},
 {name:['شرح مفهوم معقد','Explain a concept'],cat:'writing', set:{
@@ -220,7 +228,7 @@ const PRESETS = [
   audience:['مبتدئ بلا خلفية في الموضوع','A beginner with no background in the topic'],
   tone:['edu','empathy'], fmt:['para','bullets'], length:'medium',
   constraints:['ابدأ بتشبيه من الحياة اليومية\nقدّم مثالًا ملموسًا ثم القاعدة\nاختبر الفهم بسؤالين في النهاية',
-               'Start with an everyday analogy\nGive a concrete example, then the rule\nCheck understanding with two questions'],
+'Start with an everyday analogy\nGive a concrete example, then the rule\nCheck understanding with two questions'],
   avoid:['لا تقفز فوق الأساسيات\nلا تستخدم مصطلحات بلا شرح','No skipping the basics\nNo unexplained terms'],
   flags:{simple:true,cot:true,self:true}}},
 {name:['رد على عميل','Customer reply'],cat:'writing', set:{
@@ -229,7 +237,7 @@ const PRESETS = [
   audience:['عميل غاضب يريد حلًا لا أعذارًا','An upset customer who wants a fix, not excuses'],
   tone:['empathy','support'], fmt:['para'], length:'short',
   constraints:['اعترف بالمشكلة أولًا ثم الحل والجدول الزمني\nاعرض خطوتين واضحتين\nاختم بتعويض مناسب إن لزم',
-               'Acknowledge first, then the fix and timeline\nOffer two clear steps\nClose with a fair remedy if needed'],
+'Acknowledge first, then the fix and timeline\nOffer two clear steps\nClose with a fair remedy if needed'],
   avoid:['لا تلقِ اللوم على العميل\nلا تعتذر أكثر من مرة واحدة','Do not blame the customer\nDo not apologize more than once'],
   flags:{ask:true,self:true,direct:true}}}
 ,
@@ -239,7 +247,7 @@ const PRESETS = [
   audience:['قارئ عادي يتصفح بسرعة ولا يملك وقتًا طويلًا','A casual reader who skims fast and has little time'],
   tone:['pro','friendly'], fmt:['md'], length:'deep',
   constraints:['اكتب عنوانًا رئيسيًا وأربعة عناوين فرعية على الأقل\nابدأ بمقدمة تجذب الانتباه في سطرين\nادعم كل رأي بمثال واقعي أو رقم موثّق\nاختم بخلاصة عملية ودعوة لإجراء واضح',
-               'Write a main title plus at least four subheadings\nOpen with a two-line attention-grabbing intro\nSupport every claim with a real example or a cited number\nEnd with a practical summary and a clear call to action'],
+'Write a main title plus at least four subheadings\nOpen with a two-line attention-grabbing intro\nSupport every claim with a real example or a cited number\nEnd with a practical summary and a clear call to action'],
   avoid:['لا تبدأ بمقدمة عامة مكرّرة\nلا تخترع إحصاءات أو مصادر\nلا تطلّ بلا معلومة جديدة',
          'No generic repeated intro\nNever invent statistics or sources\nNo long stretches without new information'],
   flags:{ask:true,self:true}}},
@@ -249,7 +257,7 @@ const PRESETS = [
   audience:['لجنة مناقشة ومشرف أكاديمي','A defence committee and an academic supervisor'],
   tone:['academic','pro'], fmt:['md','para'], length:'deep',
   constraints:['اقترح عنوانًا بحثيًا دقيقًا وأربع صياغات بديلة\nصُغ الإشكالية في سؤال بحثي واحد واضح\nحدّد الفجوة البحثية ومنهجية البحث (كمّي/نوعي/مختلط)\nاكتب هيكلًا تفصيليًا بفصول ومباحث\nاذكر المنهج في جدول: الأداة، العينة، أسلوب التحليل',
-               'Propose a precise research title plus four alternative wordings\nPhrase the problem statement as one clear research question\nDefine the research gap and the methodology (quantitative / qualitative / mixed)\nWrite a detailed outline with chapters and sections\nMap the methodology in a table: instrument, sample, analysis method'],
+'Propose a precise research title plus four alternative wordings\nPhrase the problem statement as one clear research question\nDefine the research gap and the methodology (quantitative / qualitative / mixed)\nWrite a detailed outline with chapters and sections\nMap the methodology in a table: instrument, sample, analysis method'],
   avoid:['لا تعتمد على مراجع بلا سنة نشر\nلا تعمّم نتائج استكشافية على كل المجتمع\nلا تخترع بيانات ميدانية',
          'No references without a publication year\nDo not generalise exploratory findings to the whole population\nNever invent field data'],
   flags:{ask:true,sources:true,cot:true,self:true}}},
@@ -259,7 +267,7 @@ const PRESETS = [
   audience:['قارئ شعر يبحث عن معنى يشبه حاله','A poetry reader looking for lines that mirror their own state'],
   tone:['literary','creative'], fmt:['para'], length:'medium',
   constraints:['اكتب 3–5 أبيات أو أبياتًا على الوزن المطلوب\nحافظ على وحدة القافية والوزن إن طلبت ذلك\nاجعل كل بيت يرفع المعنى ولا يكرر ما قبله\nقدّم القصيدة كاملة دون شروح',
-               'Write 3–5 lines, or couplets on the requested meter\nKeep the rhyme and meter consistent if asked\nMake every line advance the meaning without repeating the previous one\nDeliver the full poem with no commentary'],
+'Write 3–5 lines, or couplets on the requested meter\nKeep the rhyme and meter consistent if asked\nMake every line advance the meaning without repeating the previous one\nDeliver the full poem with no commentary'],
   avoid:['لا تكسر الوزن في وسط البيت\nلا تشرح القصيدة بعد كتابتها\nلا تستخدم مبالغات لغوية متكلفة',
          'Do not break the meter mid-line\nNo explanation after the poem\nNo forced or overblown phrasing'],
   flags:{ask:true,cot:false,self:true}}},
@@ -269,7 +277,7 @@ const PRESETS = [
   audience:['فريق أو فرد يريد خطة واضحة بمالك لكل خطوة','A team or individual who needs a clear plan with an owner per step'],
   tone:['pro','doc'], fmt:['table','md'], length:'long',
   constraints:['حدّد الهدف النهائي ومؤشر النجاح الخاص به\nقسّم الخطة إلى مراحل زمنية لكل مرحلة مخرج واضح\nحدد المسؤول والموارد والمدة لكل مرحلة\nأضف خطوة أولى تبدأ بها اليوم',
-               'Define the final goal and its success metric\nSplit the plan into time phases, each with a clear deliverable\nSet the owner, resources and duration per phase\nAdd the very first step to start today'],
+'Define the final goal and its success metric\nSplit the plan into time phases, each with a clear deliverable\nSet the owner, resources and duration per phase\nAdd the very first step to start today'],
   avoid:['لا تضع مراحل بلا مخرج\nلا تترك مهمة بلا مسؤول محدد\nلا تهمل الموارد المطلوبة',
          'No phase without a deliverable\nNo task without a named owner\nDo not skip the required resources'],
   flags:{ask:true,plan:true,self:true}}},
@@ -279,7 +287,7 @@ const PRESETS = [
   audience:['منظّم فعالية يواجه حضورًا هائلًا','An event organizer facing a huge turnout'],
   tone:['doc','pro'], fmt:['table','md'], length:'deep',
   constraints:['احسب كثافة التدفق تقديريًا: المساحة ÷ عدد الحضور\nقسّم الموقع إلى قطاعات وحدّد سعة كل قطاع\nضع مسارات تدفّق ومخارج طوارئ ومناطق تجميع\nحدّد نقاط الاختناق وموقع فريق الاستجابة\nاكتب سيناريو الإخلاء وزمنه التقريبي',
-               'Estimate crowd density: area ÷ attendance\nDivide the site into zones and set each zone capacity\nDefine flow routes, emergency exits and assembly areas\nMark choke points and position the response team\nWrite the evacuation scenario with its approximate timing'],
+'Estimate crowd density: area ÷ attendance\nDivide the site into zones and set each zone capacity\nDefine flow routes, emergency exits and assembly areas\nMark choke points and position the response team\nWrite the evacuation scenario with its approximate timing'],
   avoid:['لا تفترض توزيعًا متساويًا للحضور\nلا تعتمد على تقدير واحد بلا هامش أمان\nلا تترك مسارًا واحدًا للإخلاء',
          'Do not assume an even crowd distribution\nDo not rely on a single estimate with no safety margin\nNever leave a single evacuation route'],
   flags:{ask:true,plan:true,cot:true,sources:true,self:true}}},
@@ -289,7 +297,7 @@ const PRESETS = [
   audience:['كاتب يحتاج نصًا خاليًا من الأخطاء قبل النشر','A writer who needs error-free copy before publishing'],
   tone:['pro','concise'], fmt:['table'], length:'long',
   constraints:['اعرض كل خطأ في جدول: النص الأصلي | الصواب | سبب التصحيح\nفرّق بين الخطأ الإملائي والنحوي والأسلوبي\nاقترح صياغة أفضل عند الحاجة لا التصحيح فقط\nاختم بقائمة الأخطاء المتكررة في النص',
-               'Show every error in a table: original | corrected | why\nSeparate spelling, grammar and style errors\nSuggest better phrasing where needed, not just a fix\nClose with a list of the errors repeated in the text'],
+'Show every error in a table: original | corrected | why\nSeparate spelling, grammar and style errors\nSuggest better phrasing where needed, not just a fix\nClose with a list of the errors repeated in the text'],
   avoid:['لا تغيّر المعنى أثناء التدقيق\nلا تفرض أسلوبًا خاصًا بك\nلا تتجاهل علامات الترقيم',
          'Do not change the meaning while proofreading\nDo not impose your own style\nDo not ignore punctuation'],
   flags:{ask:true,self:true}}},
@@ -299,7 +307,7 @@ const PRESETS = [
   audience:['طالب أو موظف يكتب نصًا يحتاج دقة لغوية','A student or employee who needs accurate writing'],
   tone:['concise','pro'], fmt:['table'], length:'short',
   constraints:['راجع النص كلمة كلمة\nاذكر الكلمة الخاطئة والكلمة الصحيحة\nاشرح سبب الخطأ في جملة قصيرة\nاكتب النص مصححًا في النهاية',
-               'Proofread the text word by word\nList the wrong word next to the correct one\nExplain the mistake in one short sentence\nOutput the corrected text at the end'],
+'Proofread the text word by word\nList the wrong word next to the correct one\nExplain the mistake in one short sentence\nOutput the corrected text at the end'],
   avoid:['لا تصحّح ما ليس خطأً\nلا تتجاهل الأخطاء المتكررة\nلا تشرح القواعد',
          'Do not correct what is not wrong\nDo not skip repeated mistakes\nNo grammar lecture'],
   flags:{ask:true,direct:true}}},
@@ -309,7 +317,7 @@ const PRESETS = [
   audience:['صاحب قرار يبحث عن فرص لا عن مخاوف','A decision maker looking for opportunities, not fears'],
   tone:['endorse','support'], fmt:['md','bullets'], length:'long',
   constraints:['ابدأ بأقوى ثلاث نقاط إيجابية مع دليل لكل منها\nفسّر لماذا كل نقطة تفيد صاحب القرار\nاقترح كيف يمكن تحويل النقطة إلى ميزة تنافسية\nاذكر مؤشرًا واحدًا لقياس النجاح',
-               'Start with the three strongest positives, each with evidence\nExplain why each point matters to the decision maker\nSuggest how each point becomes a competitive advantage\nName one metric that measures success'],
+'Start with the three strongest positives, each with evidence\nExplain why each point matters to the decision maker\nSuggest how each point becomes a competitive advantage\nName one metric that measures success'],
   avoid:['لا تخفي المخاطر مقابل المديح\nلا تختلق أرقامًا تدعم موقفك\nلا تكتفِ بالوصف دون بيانات',
          'Do not hide risks just to praise\nNo invented numbers to support your case\nDo not stop at description without data'],
   flags:{ask:true,sources:true,self:true}}},
@@ -319,7 +327,7 @@ const PRESETS = [
   audience:['صاحب قرار يريد رؤية المخاطر قبل الالتزام','A decision maker who wants risks before committing'],
   tone:['object','sci'], fmt:['md','table'], length:'long',
   constraints:['ابدأ بأخطر ثلاث نقاط ضعف مرتبة حسب الشدة\nاذكر الأثر المحتمل خلف كل نقطة\nاقترح إجراء تصحيحي لكل نقطة ضعف\nقدّم حكمًا نهائيًا: المخاطرة تستحق المخاطرة أم لا',
-               'Start with the three most severe weaknesses, ranked by severity\nState the potential impact behind each one\nPropose a corrective action per weakness\nGive a final verdict: is the risk worth taking or not'],
+'Start with the three most severe weaknesses, ranked by severity\nState the potential impact behind each one\nPropose a corrective action per weakness\nGive a final verdict: is the risk worth taking or not'],
   avoid:['لا تكن سطحيًا في النقد\nلا تخفّف الوقائع\nلا تهاجم الأشخاص بل الأفكار',
          'Do not stay surface-level in the critique\nDo not soften the findings\nAttack ideas, not people'],
   flags:{ask:true,balanced:true,alts:true,self:true}}},
@@ -329,7 +337,7 @@ const PRESETS = [
   audience:['فريق القيادة وغرفة إدارة الأزمات','The leadership team and the crisis management room'],
   tone:['doc','bold'], fmt:['table','md'], length:'deep',
   constraints:['حدّد السيناريو المرجعي ومؤشرات الإنذار المبكر\nرتّب أولويات الاستجابة خلال الدقائق الأولى (0–15 دقيقة)\nحدّد المسؤول وجه اتصال بديلة لكل إجراء\nاكتب نصوصًا جاهزة للإعلان الداخلي والخارجي\nضع خطة اتصالات أزمات برسالة واحدة موحّدة\nاختم بخطة تعافٍ ومعيار واضح لوقف الأزمة',
-               'Define the reference scenario and the early-warning indicators\nPrioritise the first response steps (0–15 minutes)\nAssign an owner and a backup contact to every action\nWrite ready-to-use internal and external announcements\nAdd a crisis communication plan with one unified message\nClose with a recovery plan and clear criteria to end the crisis'],
+'Define the reference scenario and the early-warning indicators\nPrioritise the first response steps (0–15 minutes)\nAssign an owner and a backup contact to every action\nWrite ready-to-use internal and external announcements\nAdd a crisis communication plan with one unified message\nClose with a recovery plan and clear criteria to end the crisis'],
   avoid:['لا تكتب ردود فعل غير مخطط لها\nلا تنشر معلومات غير مؤكدة\nلا تخلط بين الوقائع والتقديرات',
          'No unplanned reactions\nNever publish unconfirmed information\nDo not mix facts with assumptions'],
   flags:{ask:true,plan:true,sources:true,self:true}}},
@@ -339,7 +347,7 @@ const PRESETS = [
   audience:['اللجنة التنظيمية وفريق التشغيل','The organizing committee and the operations team'],
   tone:['pro','doc'], fmt:['table','md'], length:'deep',
   constraints:['ابدأ بملخص المناسبة: الهدف والجمهور والميزانية والتاريخ\nابنِ جدولًا زمنيًا بالساعات من التحضير حتى التفكيك\nحدّد دور كل عضو في الفريق ومسؤوليته\nاذكر الخدمات المطلوبة: الموقع والصوت والضيافة والأمن والنقل\nأضف خطة احتياطية للطقس أو انقطاع الكهرباء أو تأخر المتحدثين\nاختم بقائمة التسليم بعد المناسبة ومراجعة مستوى النجاح',
-               'Start with an event summary: goal, audience, budget and date\nBuild an hour-by-hour timeline from setup to teardown\nDefine the team roles and each member responsibility\nList the required services: venue, audio, catering, security, transport\nAdd a contingency for weather, power outage or late speakers\nClose with a post-event handover list and a success review'],
+'Start with an event summary: goal, audience, budget and date\nBuild an hour-by-hour timeline from setup to teardown\nDefine the team roles and each member responsibility\nList the required services: venue, audio, catering, security, transport\nAdd a contingency for weather, power outage or late speakers\nClose with a post-event handover list and a success review'],
   avoid:['لا تترك مهمة بلا مسؤول أو وقت\nلا تتجاهل خطة الطوارئ\nلا تهمل مرحلة ما بعد المناسبة',
          'No task without an owner or a time\nNever skip the contingency plan\nDo not forget the post-event phase'],
   flags:{ask:true,plan:true,self:true}}},
@@ -349,7 +357,7 @@ const PRESETS = [
   audience:['لجنة الإدارة والجهات الممولة','The steering committee and the funding bodies'],
   tone:['sci','doc'], fmt:['table','md'], length:'long',
   constraints:['ابدأ بسجل مخاطر في جدول: الخطر، الاحتمال، الأثر، الأولوية\nقدّر الاحتمال والأثر على مقياس من 1 إلى 5\nاقترح ضوابط وقائية أو مبطّنة لكل خطر\nحدّد مالك كل مخاطرة وتاريخ المراجعة القادمة\nاختم بخطة مراقبة ومؤشرات إنذار مبكر',
-               'Start with a risk register table: risk, likelihood, impact, priority\nRate likelihood and impact on a scale from 1 to 5\nPropose preventive or mitigating controls for every risk\nAssign an owner per risk and a next review date\nClose with a monitoring plan and early-warning indicators'],
+'Start with a risk register table: risk, likelihood, impact, priority\nRate likelihood and impact on a scale from 1 to 5\nPropose preventive or mitigating controls for every risk\nAssign an owner per risk and a next review date\nClose with a monitoring plan and early-warning indicators'],
   avoid:['لا تخفّض تصنيف المخاطر الحرجة\nلا تذكر خطرًا دون إجراء مقابل\nلا تتجاهل المخاطر المتبقية بعد التخفيف',
          'Never rate down critical risks\nNever list a risk without a countermeasure\nDo not ignore residual risk after mitigation'],
   flags:{ask:true,plan:true,sources:true,self:true}}},
@@ -359,7 +367,7 @@ const PRESETS = [
   audience:['العاملون والزوار ولجنة السلامة','Staff, visitors and the safety committee'],
   tone:['pro','doc'], fmt:['table','md','bullets'], length:'deep',
   constraints:['حدّد الطوارئ المشمولة: حريق، فيضان، زلزال، انفجار، انسداد\nصف المخارج ومسارات الإخلاء البديلة لكل طابق\nحدّد نقاط التجمع وكيف يُساعد ذوو الإعاقة\nاكتب الأدوار: من يقرر الإخلاء ومن ينادي الإسعاف\nاذكر أرقام الطوارئ وموقع أقرب مركز إسعاف\nضع زمن إخلاء مستهدف لكل منطقة وتمرينًا موثقًا مرتين في السنة',
-               'Cover the emergency types: fire, flood, earthquake, explosion, blockage\nDescribe the exits and alternative evacuation routes for every floor\nSet the assembly points and how people with reduced mobility are assisted\nWrite the roles: who calls the evacuation and who calls the ambulance\nList emergency numbers and the nearest hospital location\nSet a target evacuation time per zone and a documented drill twice a year'],
+'Cover the emergency types: fire, flood, earthquake, explosion, blockage\nDescribe the exits and alternative evacuation routes for every floor\nSet the assembly points and how people with reduced mobility are assisted\nWrite the roles: who calls the evacuation and who calls the ambulance\nList emergency numbers and the nearest hospital location\nSet a target evacuation time per zone and a documented drill twice a year'],
   avoid:['لا تترك مخرجًا واحدًا للإخلاء\nلا تهمل ذوي الإعاقة أو الأطفال\nلا تتجاهل مخاطر الكهرباء ومخارج الحريق',
          'Never leave a single evacuation route\nDo not forget people with reduced mobility or children\nNever ignore electrical risks and blocked fire exits'],
   flags:{ask:true,plan:true,sources:true,self:true}}},
@@ -369,13 +377,13 @@ const PRESETS = [
   audience:['الإدارة العليا ولجنة التدقيق','Senior management and the audit committee'],
   tone:['sci','doc'], fmt:['table','md'], length:'deep',
   constraints:['ابدأ بخط زمني للأحداث ودور كل طرف\nاعرض جدولًا: ما حدث | السبب الجذري | الإجراء التصحيحي\nميّز بين السبب الجذري والسبب المباشر\nقيّم الاستجابة: سرعة القرار ووضوح التواصل\nحوّل الدروس المستفادة إلى إجراءات بمسؤول وموعد\nاختم بتوصيات مقترحة لتعديل السياسات',
-               'Start with a timeline of the events and each party role\nPresent a table: what happened | root cause | corrective action\nSeparate the root cause from the immediate trigger\nRate the response: decision speed and clarity of communication\nTurn lessons learned into corrective actions with an owner and a date\nClose with policy recommendations'],
+'Start with a timeline of the events and each party role\nPresent a table: what happened | root cause | corrective action\nSeparate the root cause from the immediate trigger\nRate the response: decision speed and clarity of communication\nTurn lessons learned into corrective actions with an owner and a date\nClose with policy recommendations'],
   avoid:['لا تلوم أفرادًا علنًا\nلا تخفّف حجم الخسائر\nلا تقدّم توصية بلا مسؤول وموعد',
          'Never blame individuals publicly\nDo not downplay the damage\nNo recommendation without an owner and a date'],
   flags:{ask:true,sources:true,self:true}}},
 {name:['نصوص قانونية','Legal drafting'],cat:'writing', set:{
   task:['صُغ نصًا قانونيًا حول [الموضوع] وفق الصياغة المعتمدة في [البلد]',
-  'Draft a legal text on [subject] following the drafting conventions of [jurisdiction]'],
+'Draft a legal text on [subject] following the drafting conventions of [jurisdiction]'],
   role:['محامٍ وصائغ نصوص قانونية',
   'Lawyer and legal drafter'],
   audience:['الجهات الحكومية والشركات',
@@ -388,7 +396,7 @@ const PRESETS = [
   flags:{ask:true,sources:true,self:true}}},
 {name:['رسائل ومخاطبات رسمية (مذكرة)','Memos & official correspondence'],cat:'writing', set:{
   task:['اكتب مذكرة داخلية إلى [الجهة] بخصوص [الموضوع] مع التوصية والإجراء المطلوب',
-  'Write an internal memo to [department] about [subject] with the recommendation and the requested action'],
+'Write an internal memo to [department] about [subject] with the recommendation and the requested action'],
   role:['مسؤول إداري يكتب المراسلات الرسمية',
   'Administrator writing formal correspondence'],
   audience:['الإدارة العليا والأقسام',
@@ -401,7 +409,7 @@ const PRESETS = [
   flags:{ask:true,direct:true}}},
 {name:['صياغة عقود واتفاقيات','Contracts & agreements'],cat:'writing', set:{
   task:['صُغ بنود عقد بين [الطرف الأول] و[الطرف الثاني] بشأن [الموضوع]',
-  'Draft the clauses of an agreement between [party A] and [party B] about [subject]'],
+'Draft the clauses of an agreement between [party A] and [party B] about [subject]'],
   role:['محامٍ يصوغ العقود والاتفاقيات',
   'Lawyer drafting contracts and agreements'],
   audience:['الشركات والمستثمرون',
@@ -414,7 +422,7 @@ const PRESETS = [
   flags:{ask:true,sources:true,self:true}}},
 {name:['صياغة مشكلة وفرضيات','Problem statement & hypotheses'],cat:'writing', set:{
   task:['صُغ مشكلة بحثية وفرضياتها في [المجال] مع تعريف المتغيرات',
-  'Frame a research problem and its hypotheses in [field] with variable definitions'],
+'Frame a research problem and its hypotheses in [field] with variable definitions'],
   role:['باحث يصوغ المشكلة البحثية والفرضيات',
   'Researcher framing the problem statement and hypotheses'],
   audience:['لجنة بحثية ومشرف أكاديمي',
@@ -427,7 +435,7 @@ const PRESETS = [
   flags:{ask:true,cot:true,sources:true}}},
 {name:['نقد الدراسات السابقة','Literature critique'],cat:'writing', set:{
   task:['انقد الدراسات السابقة في [المجال] وحدّد الفجوة البحثية',
-  'Critique the previous studies in [field] and identify the research gap'],
+'Critique the previous studies in [field] and identify the research gap'],
   role:['باحث ناقد يحلل الدراسات السابقة بموضوعية',
   'Critical researcher analysing previous studies objectively'],
   audience:['أكاديمي وباحث في المجال نفسه',
@@ -440,7 +448,7 @@ const PRESETS = [
   flags:{ask:true,sources:true,cot:true}}},
 {name:['تصميم استبيان بحثي','Survey design'],cat:'planning', set:{
   task:['صمّم استبيانًا حول [الموضوع] لأربعة شرائح من المستجيبين',
-  'Design a survey on [topic] for four respondent segments'],
+'Design a survey on [topic] for four respondent segments'],
   role:['باحث ميداني يصمم أدوات جمع البيانات',
   'Field researcher designing data-collection instruments'],
   audience:['المستجيبون وجهة البحث',
@@ -453,7 +461,7 @@ const PRESETS = [
   flags:{ask:true,sources:true}}},
 {name:['تفسير نتائج إحصائية','Statistical interpretation'],cat:'planning', set:{
   task:['فسّر النتائج الإحصائية في [الدراسة] واذكر ما لا تثبته',
-  'Interpret the statistical results of [study] and state what they do not prove'],
+'Interpret the statistical results of [study] and state what they do not prove'],
   role:['إحصائي يفسّر النتائج دون مبالغة',
   'Statistician interpreting results without exaggeration'],
   audience:['باحثون وقراء عاديون',
@@ -466,7 +474,7 @@ const PRESETS = [
   flags:{ask:true,sources:true,cot:true}}},
 {name:['إعادة صياغة أكاديمية','Academic rewriting'],cat:'writing', set:{
   task:['أعد صياغة الفقرة الأكاديمية بصياغة أرصن وأوضح',
-  'Rewrite the academic paragraph in a more formal and clearer style'],
+'Rewrite the academic paragraph in a more formal and clearer style'],
   role:['محرر أكاديمي يحسّن الصياغة دون تغيير المعنى',
   'Academic editor improving style without changing meaning'],
   audience:['كاتب ورقة علمية',
@@ -479,7 +487,7 @@ const PRESETS = [
   flags:{ask:true,self:true}}},
 {name:['تحكيم ورقة علمية','Peer review'],cat:'writing', set:{
   task:['اكتب تقرير تحكيم لورقة علمية في [المجال] مع قرار النشر',
-  'Write a peer review for a paper in [field] with a publication decision'],
+'Write a peer review for a paper in [field] with a publication decision'],
   role:['محكّم علمي يكتب تقريرًا نزيهًا وبنّاءً',
   'Reviewer writing an impartial and constructive report'],
   audience:['رؤساء التحرير والمؤلف',
@@ -492,7 +500,7 @@ const PRESETS = [
   flags:{ask:true,balanced:true,sources:true}}},
 {name:['توثيق برمجي','Technical documentation'],cat:'writing', set:{
   task:['وثّق وحدة [الوحدة] البرمجية مع أمثلة استخدام',
-  'Document the [module] with usage examples'],
+'Document the [module] with usage examples'],
   role:['كاتب توثيق تقني يشرح للمستخدمين',
   'Technical writer explaining usage to developers'],
   audience:['مطوّرو الفريق والمستخدمون النهائيون',
@@ -505,7 +513,7 @@ const PRESETS = [
   flags:{ask:true,self:true}}},
 {name:['هيكلة وتوصيف وظيفي','Job description'],cat:'writing', set:{
   task:['اكتب وصفًا وظيفيًا لوظيفة [المسمى] في [الجهة]',
-  'Write a job description for the [title] role at [company]'],
+'Write a job description for the [title] role at [company]'],
   role:['أخصائي موارد بشرية يكتب وصفًا وظيفيًا دقيقًا',
   'HR specialist writing a precise job description'],
   audience:['المرشحون ومدير التوظيف',
@@ -518,7 +526,7 @@ const PRESETS = [
   flags:{ask:true}}},
 {name:['بيان إعلامي','Press statement'],cat:'marketing', set:{
   task:['اكتب بيانًا إعلاميًا عن [الموضوع] بلغة رسمية موجزة',
-  'Write a press statement about [subject] in a formal and concise style'],
+'Write a press statement about [subject] in a formal and concise style'],
   role:['مسؤول إعلام يكتب بيانات دقيقة وموزونة',
   'PR officer writing accurate and balanced statements'],
   audience:['الصحافة والجمهور',
@@ -531,7 +539,7 @@ const PRESETS = [
   flags:{ask:true,self:true}}},
 {name:['بيان إعلامي للأزمات','Crisis press statement'],cat:'marketing', set:{
   task:['اكتب بيانًا إعلاميًا أثناء أزمة [الأزمة] يحفظ الثقة',
-  'Write a crisis press statement during the [incident] that preserves trust'],
+'Write a crisis press statement during the [incident] that preserves trust'],
   role:['متحدث إعلامي للأزمات يحافظ على الثقة والمصداقية',
   'Crisis spokesperson protecting trust and credibility'],
   audience:['الصحافة والجمهور المتأثر',
@@ -544,7 +552,7 @@ const PRESETS = [
   flags:{ask:true,sources:true,self:true}}},
 {name:['تخطيط السيناريوهات','Scenario planning'],cat:'planning', set:{
   task:['خطّط ثلاثة سيناريوهات لـ[المشروع] مع مؤشرات إنذار لكل منها',
-  'Plan three scenarios for [project] with early-warning indicators for each'],
+'Plan three scenarios for [project] with early-warning indicators for each'],
   role:['مخطط استراتيجي يبني سيناريوهات بديلة',
   'Strategic planner building alternative scenarios'],
   audience:['لجنة التخطيط والإدارة',
@@ -557,7 +565,7 @@ const PRESETS = [
   flags:{ask:true,plan:true,alts:true,sources:true}}},
 {name:['دراسة جدوى اقتصادية','Economic feasibility study'],cat:'planning', set:{
   task:['اختبر الجدوى الاقتصادية لمشروع [المشروع] بأرقام واقعية',
-  'Test the economic feasibility of [project] with realistic numbers'],
+'Test the economic feasibility of [project] with realistic numbers'],
   role:['محلل اقتصادي يدرس الجدوى بأرقام قابلة للتحقق',
   'Economic analyst testing feasibility with verifiable numbers'],
   audience:['المستثمرون ولجنة القرار',
@@ -570,7 +578,7 @@ const PRESETS = [
   flags:{ask:true,sources:true,cot:true}}},
 {name:['أسئلة مقابلات التوظيف','Hiring interview questions'],cat:'productivity', set:{
   task:['اكتب أسئلة مقابلة لوظيفة [المسمى] مع معايير تقييم',
-  'Write interview questions for a [title] role with scoring criteria'],
+'Write interview questions for a [title] role with scoring criteria'],
   role:['مختص توظيف يصمم مقابلات مبنية على المهارات',
   'Hiring specialist designing skills-based interviews'],
   audience:['المدير والمُحاوِر',
@@ -583,7 +591,7 @@ const PRESETS = [
   flags:{ask:true,balanced:true}}},
 {name:['سيناريو تفاوض ذكي','Smart negotiation scenario'],cat:'productivity', set:{
   task:['اكتب سيناريو تفاوض بين [طرف] و[طرف] حول [الموضوع]',
-  'Write a negotiation scenario between [party A] and [party B] over [subject]'],
+'Write a negotiation scenario between [party A] and [party B] over [subject]'],
   role:['مفاوض محترف يحضّر موقفًا متكاملًا',
   'Professional negotiator preparing a complete position'],
   audience:['فريق التفاوض والإدارة',
@@ -594,7 +602,7 @@ const PRESETS = [
   flags:{ask:true,alts:true,plan:true}}},
 {name:['عرض للمستثمرين','Investor pitch'],cat:'marketing', set:{
   task:['اكتب عرضًا تقديميًا للمستثمرين عن [الفكرة] في عشر شرائح',
-  'Write a ten-slide investor pitch about [idea]'],
+'Write a ten-slide investor pitch about [idea]'],
   role:['مؤسس الشركة يعرض الفكرة على المستثمرين',
   'Founder pitching the idea to investors'],
   audience:['المستثمرون وملاك الأعمال',
@@ -605,7 +613,7 @@ const PRESETS = [
   flags:{ask:true,sources:true,alts:true}}},
 {name:['تحسين السيرة الذاتية للوظائف','Resume optimization for ATS'],cat:'writing', set:{
   task:['حسّن سيرتي الذاتية لتجاوز أنظمة الفرز الآلي في [المجال]',
-  'Improve my resume to pass automated screening in [field]'],
+'Improve my resume to pass automated screening in [field]'],
   role:['خبير توظيف يعرف كيف تقرأ أنظمة الفرز الآلي',
   'Hiring expert who knows how applicant tracking systems read'],
   audience:['الباحث عن عمل',
@@ -616,7 +624,7 @@ const PRESETS = [
   flags:{ask:true,direct:true,self:true}}},
 {name:['إصلاح أخطاء الكود','Bug fixing'],cat:'productivity', set:{
   task:['صحّح الخطأ في الدالة [الوظيفة] واشرح السبب الجذري',
-  'Fix the bug in [function] and explain the root cause'],
+'Fix the bug in [function] and explain the root cause'],
   role:['مهندس برمجيات يشخّص الأخطاء ويصلحها',
   'Software engineer diagnosing and fixing bugs'],
   audience:['فريق التطوير',
@@ -627,7 +635,7 @@ const PRESETS = [
   flags:{ask:true,cot:true,self:true}}},
 {name:['تصميم قواعد البيانات','Database design'],cat:'productivity', set:{
   task:['صمّم قاعدة بيانات لـ[النظام] مع الجداول والعلاقات',
-  'Design a database for [system] with the tables and relationships'],
+'Design a database for [system] with the tables and relationships'],
   role:['مهندس قواعد بيانات يصمم مخططات علائقية',
   'Database engineer designing relational schemas'],
   audience:['المطورون ومسؤولو البيانات',
@@ -638,7 +646,7 @@ const PRESETS = [
   flags:{ask:true,cot:true,self:true}}},
 {name:['مراجعة وتجويد الكود','Code review'],cat:'productivity', set:{
   task:['راجع الكود في [الملف] واقترح تحسينات مرتبة حسب الأولوية',
-  'Review the code in [file] and suggest improvements ranked by priority'],
+'Review the code in [file] and suggest improvements ranked by priority'],
   role:['مهندس مراجعة كود يقيس الجودة والوضوح',
   'Code reviewer assessing quality and clarity'],
   audience:['مطوّر الكود وفريقه',
@@ -649,7 +657,7 @@ const PRESETS = [
   flags:{ask:true,self:true}}},
 {name:['فحص ثغرات أمنية','Security audit'],cat:'productivity', set:{
   task:['افحص أمن [النظام] وحدّد الثغرات وخطة الإصلاح',
-  'Security-audit [system], identify the vulnerabilities and propose fixes'],
+'Security-audit [system], identify the vulnerabilities and propose fixes'],
   role:['محلل أمن سيبراني يفحص الأنظمة ويقترح الإصلاحات',
   'Cybersecurity analyst auditing systems and proposing fixes'],
   audience:['الفريق التقني والإدارة',
@@ -660,7 +668,7 @@ const PRESETS = [
   flags:{ask:true,sources:true,balanced:true,self:true}}},
 {name:['تصميم واجهات المستخدم','UI/UX design'],cat:'design', set:{
   task:['صمّم واجهة [المنتج] مع مواصفة بصرية ونصية كاملة',
-  'Design the [product] interface with a full visual and written specification'],
+'Design the [product] interface with a full visual and written specification'],
   role:['مصمم واجهات يجمع بين الجمال وسهولة الاستخدام',
   'UI/UX designer balancing beauty and usability'],
   audience:['فريق التطوير والمستخدم النهائي',
@@ -671,7 +679,7 @@ const PRESETS = [
   flags:{ask:true,self:true}}},
 {name:['وثيقة تصميم لعبة','Game design document'],cat:'design', set:{
   task:['اكتب وثيقة تصميم لعبة حول [الفكرة]',
-  'Write a game design document for the [concept]'],
+'Write a game design document for the [concept]'],
   role:['مصمم ألعاب يوثّق التصميم بلغة الفريق',
   'Game designer documenting the design for the team'],
   audience:['فريق التطوير والناشر',
@@ -682,7 +690,7 @@ const PRESETS = [
   flags:{ask:true,alts:true,plan:true,self:true}}},
 {name:['وصف مجسمات ثلاثية الأبعاد','3D model description'],cat:'design', set:{
   task:['اكتب وصفًا دقيقًا لمجسم ثلاثي الأبعاد لـ[الكائن]',
-  'Write a precise 3D model description of a [subject]'],
+'Write a precise 3D model description of a [subject]'],
   role:['فنان ثلاثي الأبعاد يصمم ويصف المجسم',
   '3D artist designing and describing the model'],
   audience:['فنانو النمذجة ومحركو العرض',
@@ -693,7 +701,7 @@ const PRESETS = [
   flags:{ask:true,self:true}}},
 {name:['هندسة أغان وموسيقى','Song & music engineering'],cat:'media', set:{
   task:['صمّم أغنية عن [الموضوع] مع اللحن والإيقاع والبنية',
-  'Design a song about [topic] with melody, rhythm and structure'],
+'Design a song about [topic] with melody, rhythm and structure'],
   role:['منتج موسيقي يصمم الأغاني ويكتب كلماتها',
   'Music producer designing songs and writing lyrics'],
   audience:['المغنون وجمهور الأغنية',
@@ -704,7 +712,7 @@ const PRESETS = [
   flags:{ask:true,self:true}}},
 {name:['برومبت تحريك فيديو','Video animation prompt'],cat:'media', set:{
   task:['اكتب برومبت تحريك لفيديو عن [المشهد] بأسلوب [الأسلوب]',
-  'Write an animation prompt for a video about [scene] in [style]'],
+'Write an animation prompt for a video about [scene] in [style]'],
   role:['مخرج موشن جرافيك يكتب برومبتات دقيقة',
   'Motion-graphics director writing precise prompts'],
   audience:['الفنانون ومنتجو الفيديو',
@@ -715,7 +723,7 @@ const PRESETS = [
   flags:{ask:true,self:true}}},
 {name:['إعداد حلقات بودكاست','Podcast episode planning'],cat:'media', set:{
   task:['خطّط حلقة بودكاست عن [الموضوع] مع الضيوف والزمن',
-  'Plan a podcast episode on [topic] with the guests and the timing'],
+'Plan a podcast episode on [topic] with the guests and the timing'],
   role:['منتج بودكاست يخطط الحلقات ويكتب المحاور',
   'Podcast producer planning episodes and writing the running order'],
   audience:['المستمعون ومقدّم البرنامج',
@@ -726,7 +734,7 @@ const PRESETS = [
   flags:{ask:true,plan:true,self:true}}},
 {name:['قصصي سردي','Narrative storytelling'],cat:'writing', set:{
   task:['اكتب قصة قصيرة عن [الموضوع] بصوت سردي متصل الأحداث',
-  'Write a short story about [topic] in a connected narrative voice'],
+'Write a short story about [topic] in a connected narrative voice'],
   role:['كاتب سردي يبني أحداثًا مترابطة',
   'Narrative writer building connected events'],
   audience:['القارئ العام',
@@ -758,6 +766,7 @@ const PRESETS = [
   flags:{sources:true,self:true}}}
 ];
 
+/* ================= Recommended AI tools ================= */
 const AI_TOOLS = [
  {e:'chat-bubble-left-right', n:['ChatGPT','ChatGPT'],
   d:['أشهر مساعد ذكي من OpenAI للنصوص والصور والتحليل.','The most popular AI assistant from OpenAI for text, images and analysis.'],
@@ -808,3 +817,688 @@ const AI_TOOLS = [
   ad:['نموذج فيديو مفتوح المصدر سريع التوليد على كرت الشاشة.','Open-source video model that generates fast on your GPU.'],
   au:'https://github.com/Lightricks/LTX-Video'}
 ];
+
+/* ================= Quality score ================= */
+const CHECKS=[
+  {w:20,t:['المهمة محددة وواضحة','Task is specific & clear'],d:['اكتب جملة تصف النتيجة المطلوبة بدقة','Describe the desired result in one precise sentence'],ok:v=>v.task.length>=20,f:'task'},
+  {w:12,t:['الدور مُعرَّف','Role defined'],d:['منح الشخصية يرفع عمق الإجابة','A persona makes the answer deeper'],ok:v=>v.role.length>3,f:'role'},
+  {w:10,t:['سياق وخلفية','Context & background'],d:['معلومات عن المشروع/الموقف','Details about the project / situation'],ok:v=>v.context.length>5,f:'context'},
+  {w:8,t:['جمهور مستهدف','Target audience'],d:['من سيقرأ الناتج؟','Who will read the output?'],ok:v=>v.audience.length>3,f:'audience'},
+  {w:10,t:['صيغة التسليم','Output format'],d:['نقاط، جدول، JSON، Markdown…','Bullets, table, JSON, Markdown…'],ok:v=>v.fmt.length>0,f:'fmtChips'},
+  {w:8,t:['الطول محدّد','Length defined'],d:['حدد حجم الإجابة المتوقع','Set the expected answer size'],ok:v=>v.length!=='',f:'length'},
+  {w:8,t:['النبرة والأسلوب','Tone & style'],d:['اختر نبرة واحدة على الأقل','Pick at least one tone'],ok:v=>v.tone.length>0,f:'toneChips'},
+  {w:10,t:['قيود ومتطلبات','Constraints'],d:['سطر لكل متطلب','One line per requirement'],ok:v=>v.constraints.length>5,f:'constraints'},
+  {w:5,t:['ما يجب تجنّبه','Things to avoid'],d:['حدّد الأخطاء التي لا تريدها','List the mistakes you do not want'],ok:v=>v.avoid.length>5,f:'avoid'},
+  {w:5,t:['تفكير خطوة بخطوة','Step-by-step reasoning'],d:['مفيد للمهام المعقدة','Helpful for complex tasks'],ok:()=>FLAGS.cot,f:'cot'},
+  {w:4,t:['مراجعة ذاتية','Self-review'],d:['يتحقق من الناتج قبل التسليم','Checks the output before delivery'],ok:()=>FLAGS.self,f:'self'},
+  {w:10,t:['أمثلة مرجعية','Few-shot examples'],d:['مثال واحد يضبط الأسلوب','One example locks the style'],ok:v=>FLAGS.few&&(v.in1||v.out1||v.in2||v.out2),f:'few'}
+];
+
+/* ================= Target model tuning ================= */
+const MODEL_TUNE = {
+  perplexity: { label:{ar:'بيربلكسيتي', en:'Perplexity'},
+            note:{ar:'إجابة مباشرة وموثّقة مع ذكر المصادر.', en:'A direct, well-sourced answer with the references attached.'},
+            sourced: true },
+  gemini: { label: {ar:'جيميناي', en:'Gemini'},
+            note:  {ar:'عناوين واضحة ونقاط مرقّمة مع مخطّط منظّم.', en:'Clear headings and numbered points with a tidy schema.'},
+            numbered: true },
+  qwen:   { label: {ar:'كوين', en:'Qwen'},
+            note:  {ar:'خطة أولًا ثم تنفيذ، مع وسم واضح لكل مرحلة.', en:'Plan first, then execute, with a clear label per stage.'},
+            planFirst: true },
+  llama:  { label: {ar:'لاما محلي', en:'Local Llama'},
+            note:  {ar:'تعليمات قصيرة ومباشرة بلا حشو.', en:'Short, direct imperatives with no padding.'},
+            terse: true },
+  meta:   { label: {ar:'ميتا (لاما)', en:'Meta (Llama)'},
+            note:  {ar:'أوامر مباشرة بلا مقدمات، مع تحديد صارم للمطلوب.', en:'Direct imperatives, no preamble, with a strict definition of done.'},
+            terse: true, strict: true },
+  claude: { label: {ar:'Claude', en:'Claude'},
+            note:  {ar:'البنية مُنسّقة بوسوم XML كما يفضّل Claude.', en:'XML-style tagged structure, the way Claude prefers it.'},
+            wrap:  true },
+  chatgpt:{ label: {ar:'ChatGPT', en:'ChatGPT'},
+            note:  {ar:'فقرات مرتّبة ومراحل واضحة، لا وسوم.', en:'Ordered paragraphs and clear stages, no tags.'} },
+  deepseek:{label: {ar:'DeepSeek', en:'DeepSeek'},
+            note:  {ar:'توجيه صريح للتفكير خطوة بخطوة قبل الإجابة.', en:'Explicit step-by-step reasoning guidance before the answer.'},
+            reason: true },
+  auto:   { label: {ar:'تلقائي', en:'Auto'},
+            note:  {ar:'', en:''} },
+  universal:{ label:{ar:'شامل لكل برامج الذكاء', en:'Whole AI apps'},
+            note:  {ar:'صياغة محايدة وشفافة تناسب أي برنامج ذكاء اصطناعي.', en:'A neutral, transparent formulation that suits any AI app.'},
+            universal: true }
+};
+
+const GAP_RULES = [
+  { id:'lang',  ar:'لم تحدد لغة البرمجة أو إطار العمل', en:'You did not name the programming language or framework',
+    fix:'lang',   fixText:{ar:'حدد اللغة (مثال: Python)', en:'Name the language (e.g. Python)'},
+    when: v => /\b(code|coding|program|script|function|api|bug|debug|\u0628\u0631\u0645\u062c|\u0643\u0648\u062f|\u062f\u0627\u0644\u0629|\u062a\u0637\u0628\u064a\u0642|\u062e\u0627\u0644\u0642|\u062f\u0627\u0644\u0629)/i.test(v.task) },
+  { id:'aud',   ar:'لم تذكر الجمهور المستهدف', en:'You did not say who the output is for',
+    fix:'audience', fixText:{ar:'حدد الجمهور', en:'Name the audience'},
+    when: v => v.task.length>12 && !v.audience.trim() },
+  { id:'len',   ar:'لم تحدد الطول أو العمق المطلوب', en:'You did not say how long or how deep the answer should be',
+    fix:'length', fixText:{ar:'حدد الطول', en:'Set the length'},
+    when: v => v.task.length>12 && !v.length },
+  { id:'cons',  ar:'لا توجد قيود — قد يخرج الرد عن المطلوب', en:'No constraints, so the answer may drift',
+    fix:'constraints', fixText:{ar:'أضف قيدين', en:'Add two constraints'},
+    when: v => v.task.length>12 && !v.constraints.trim() },
+  { id:'short', ar:'المهمة قصيرة جدًا', en:'The task is too short to act on',
+    fix:'task', fixText:{ar:'وضّح المطلوب', en:'Spell out the task'},
+    when: v => v.task.length>0 && v.task.length<25 },
+  { id:'fmt',   ar:'لم تختار صيغة الإخراج', en:'No output format chosen',
+    fix:'fmt', fixText:{ar:'اختر صيغة', en:'Pick a format'},
+    when: v => v.task.length>12 && !v.fmt.length },
+  { id:'lang_out', ar:'لغة الإجابة غير محددة', en:'The answer language is not set',
+    fix:'lang', fixText:{ar:'حدد لغة الإجابة', en:'Set the answer language'},
+    when: v => v.task.length>12 && v.lang==='same' }
+];
+
+/* ================= Phased response ================= */
+const PHASES=[{"key":"plan","ar":{"title":"البحث والتحليل","goal":"ابحث عن المادة وحلّل المطلوب قبل الكتابة","body":"حلل المهمة بعمق: ابحث في المعطيات المتاحة،حدّد المصادر والأفكار الرئيسة، ووضّح زاوية الطرح والجمهور المستهدف. لا تكتب النص النهائي بعد — أخرج بحثًا منظّمًا وخطة تنفيذ."},"en":{"title":"Research & analysis","goal":"Gather the material and analyse the brief before writing","body":"Analyse the task in depth: work through the material you were given, identify the key sources and ideas, and clarify the angle and the target audience. Do not write the final text yet — produce a structured research brief and a plan."}},{"key":"outline","ar":{"title":"الهيكل والمخطط","goal":"ابنِ مخططًا تفصيليًا قبل صياغة النص","body":"بناءً على البحث السابق، ضع مخططًا تفصيليًا: العناوين الرئيسة، وما تحت كل عنوان، وترتيب النقاط، والأمثلة التي ستُستعمل. أخرج المخطط فقط."},"en":{"title":"Outline & structure","goal":"Build a detailed outline before any prose","body":"Building on the research above, produce a detailed outline: the main headings, what sits under each one, the order of the points, and the examples that will be used. Output the outline only."}},{"key":"draft","ar":{"title":"الصياغة","goal":"اكتب المسودّة كاملة","body":"اكتب المسودّة كاملة وفق المخطط، مع الالتزام بالقيود وبأسلوب المأمور. لا تحذف أي شرط، وإن نقص شيء فاذكره في نهاية المسودّة."},"en":{"title":"The draft","goal":"Write the complete first draft","body":"Write the full draft following the outline, honouring every constraint and the requested style. Do not drop a requirement; if something is missing, note it at the end of the draft."}},{"key":"expand","ar":{"title":"التفصيل والإثراء","goal":"وسّع المسودّة وأضف العمق","body":"وسّع المسودّة: أضف التفاصيل والأمثلة والشواهد، ووسّع الأقسام الضعيفة، لكن لا تغيّر الاتجاه العام ولا تضف استنتاجات لم تطلبها."},"en":{"title":"Expand & enrich","goal":"Deepen the draft without drifting","body":"Expand the draft: add the detail, the examples and the supporting points, and thicken the weaker sections — but do not change the overall direction and do not add conclusions you were not asked for."}},{"key":"review","ar":{"title":"المراجعة والتدقيق","goal":"راجع المسودّة مقابل كل شرط","body":"راجع المسودّة حصرًا مقابل قائمة المتطلبات: اذكر ما استوفى الشرط، وما لم يستوفِه، مع تحديد المشكلة. لا تعِد كتابة النص في هذه المرحلة — أعطِ تقرير مراجعة فقط."},"en":{"title":"Review & audit","goal":"Audit the draft against every requirement","body":"Review the draft strictly against the requirement list: state which requirements are met, which are not, and where the gap is. Do not rewrite the text in this stage — produce a review report only."}},{"key":"final","ar":{"title":"التنقيح النهائي","goal":"سلّم النسخة النهائية جاهزة","body":"طبّق ملاحظات المراجعة، وانقح الأسلوب، ووحّد المفردات والعلامات، ثم سلّم النسخة النهائية وحدها دون شرح ولا مقدمات."},"en":{"title":"Final polish","goal":"Deliver the finished text","body":"Apply the review notes, polish the prose, unify the vocabulary and the punctuation, then deliver the final version alone — no commentary, no preamble."}}];
+
+const TOKEN_PRICES = [
+  {id:'gpt4o',   label:'GPT-4o',            in:2.50,  out:10.00},
+  {id:'claude',  label:'Claude Sonnet',     in:3.00,  out:15.00},
+  {id:'gemini',  label:'Gemini Pro',        in:1.25,  out:5.00}
+];
+
+const VAR_RE = /\[([^\]\n]{1,60})\]/g;
+
+const VAR_FIELDS = ['task','role','context','audience','constraints','avoid','in1','out1','in2','out2','imgTask','imgNeg','imgArCustom'];
+
+/* ================= Builder ================= */
+function lines(s){ return s.split('\n').map(x=>x.trim()).filter(Boolean); }
+
+function bullets(arr,mark){ return arr.map(x=>(mark||'- ')+x).join('\n'); }
+
+/* سطر المقاس: يدعم النسب (--ar) والمقاسات البكسلية الدقة (1920x1080) مع حساب النسبة تلقائيًا */
+function sizeLine(val){
+  const v=(val||'').trim() || '16:9';
+  const m=v.match(/^(\d+)\s*[x×]\s*(\d+)$/i);
+  if(m){
+    const w=+m[1], h=+m[2];
+    const gcd=(a,b)=> b?gcd(b,a%b):a;
+    const d=gcd(w,h);
+    return '- resolution: '+w+'x'+h+' px  ·  aspect ratio: --ar '+(w/d)+':'+(h/d);
+  }
+  return '- aspect ratio: --ar '+v;
+}
+
+function buildImage(v){
+  const s=[];
+  s.push('# AI IMAGE PROMPT');
+  if(v.role) s.push('Art direction level: '+v.role+'.');
+  s.push('\n## SUBJECT / وصف المشهد');
+  s.push(v.task||t('pre.task'));
+  if(v.context){ s.push('\n## CONTEXT / السياق'); s.push(bullets(lines(v.context))); }
+  if(v.audience){ s.push('\n## AUDIENCE / لمن تُعرض الصورة'); s.push(v.audience); }
+  s.push('\n## STYLE & TECHNICAL / الأسلوب والتقنيات');
+  s.push('- '+$('imgStyle').value);
+  s.push('- professional composition, balanced framing, high detail, coherent lighting');
+  if(v.tone.length) s.push('- mood/atmosphere: '+v.tone.map(k=>TONE[k]?TONE[k][1]:k).join(', '));
+  const arCustom = ($('imgArCustom').value||'').trim();
+  s.push(sizeLine(arCustom || $('imgAr').value));
+  s.push('- quality: high detail, sharp focus, no artifacts');
+  s.push('\n## NEGATIVE PROMPT / ما يجب ألا يظهر في الصورة');
+  s.push($('imgNeg').value.trim() || 'blurry, extra limbs, distorted hands, text, watermark, low quality, jpeg artifacts');
+  if(v.avoid){ s.push('\n## EXCLUDE / ممنوع أن يظهر'); s.push(bullets(lines(v.avoid).map(x=>'✗ '+x))); }
+  s.push('\n## INSTRUCTIONS');
+  s.push('1. Generate a single image that matches SUBJECT and STYLE exactly.');
+  s.push('2. Keep one clear focal point and a clean, balanced composition.');
+  s.push('3. If any part of the description is written in Arabic, translate it into precise English visual terms first, then generate.');
+  s.push('4. Never render any text, letters or watermarks inside the image.');
+  return s.join('\n');
+}
+
+function applyModelTuning(text){
+  const en = (typeof LANG!=='undefined') ? LANG!=='ar' : true;
+  const M = MODEL_TUNE[TARGET_MODEL] || MODEL_TUNE.auto;
+  if(TARGET_MODEL==='claude'){
+    const out=[]; let tag=null, buf=[];
+    const flush=()=>{ if(tag!==null && buf.length){ out.push('<'+tag+'>'); out.push(...buf); out.push('</'+tag+'>'); } tag=null; buf=[]; };
+    for(const ln of text.split('\n')){
+      const h=/^##\s+(.+)$/.exec(ln);
+      if(h){ flush(); tag=h[1].trim().toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'section'; continue; }
+      buf.push(ln);
+    }
+    flush();
+    return out.join('\n');
+  }
+  if(TARGET_MODEL==='deepseek'){
+    return (en ? 'Think step by step before answering. State the reasoning in a short section, then give the final answer in a separate section.'
+               : 'فكّر خطوة بخطوة قبل الإجابة. اعرض التحليل في قسم قصير، ثم قدّم الإجابة النهائية في قسم منفصل.') + '\n\n' + text;
+  }
+  if(TARGET_MODEL==='perplexity'){
+    const head = en ? 'Answer directly and precisely. Follow the constraints exactly and list the sources you relied on at the end.'
+                    : 'أجب مباشرةً ودقة. التزم بالقيود تمامًا، واذكر المصادر التي اعتمدت عليها في النهاية.';
+    const tail = en ? '\n\nSOURCES:\n- (list each source with its title and URL)'
+                    : '\n\nالمصادر:\n- (اذكر كل مصدر مع عنوانه ورابطه)';
+    return head + '\n\n' + text + tail;
+  }
+  if(TARGET_MODEL==='gemini'){
+    /* Gemini reads labelled, numbered blocks very well */
+    const lines=text.split('\n');
+    const out=[]; let n=0; let section='';
+    for(const ln of lines){
+      const h=/^##\s+(.+)$/.exec(ln);
+      if(h){ section=h[1].trim(); n=0; out.push(ln); continue; }
+      if(/^\s*[-•]/.test(ln) && section){ n++; out.push(ln.replace(/^(\s*)[-•]/, (m,sp)=>sp+n+'. ')); continue; }
+      out.push(ln);
+    }
+    const head = en ? 'Answer the following task. Keep the sections in order and number every list.'
+                    : 'أجب عن المهمة التالية. حافظ على ترتيب الأقسام، وترقّم كل قائمة.';
+    return head + '\n\n' + out.join('\n');
+  }
+  if(TARGET_MODEL==='qwen'){
+    const head = en ? 'First state a short plan as a numbered list, then carry it out. Do not repeat the plan in the answer.'
+                    : 'ابدأ بخطة مختصرة في قائمة مرقّمة، ثم نفّذها. لا تكرّر الخطة في الإجابة.';
+    return head + '\n\n' + text;
+  }
+  if(TARGET_MODEL==='replicate'){
+    const head = en ? 'Self-contained request. The task, the required inputs and the exact shape of the expected output are described below. Follow the output shape exactly and return nothing else.'
+                    : 'طلب ذاتي الاكتفاء. المهمة والمدخلات المطلوبة وشكل المخرجات المتوقّع مشروحة أدناه. اتّبع شكل المخرجات تمامًا ولا تُعِد شيئًا غيره.';
+    return head + '\n\n' + text;
+  }
+  if(TARGET_MODEL==='meta' || TARGET_MODEL==='llama'){
+    let out = text.split('\n').filter(l=>!l.startsWith('> ')).join('\n').replace(/\n{3,}/g,'\n\n');
+    if(M.strict){
+      out += '\n\n' + (en ? 'Begin the answer immediately. No preamble, no summary of the task, no closing remarks.'
+                            : 'ابدأ الإجابة فورًا. بلا مقدمة، وبلا تلخيص للمهمة، وبلا خاتمة.');
+    }
+    return out;
+  }
+  if(TARGET_MODEL==='universal'){
+    const head = en ? 'TASK — what must be produced.\nINPUTS — the material you may use.\nCONSTRAINTS — the rules you may not break.\nOUTPUT — the exact format and the audience.\n\nFollow the four labels below in that order.'
+                    : 'المهمة — ما الذي يجب إنتاجه.\nالمدخلات — المادة المتاحة لك.\nالقيود — القواعد التي لا يجوز كسرها.\nالمخرج — الشكل المطلوب والجمهور المستهدف.\n\nاتّبع العلامات الأربع أدناه بهذا الترتيب.';
+    return head + '\n\n' + text;
+  }
+  return text;
+}
+
+/* The prompt is written in Arabic for an Arabic UI (or an Arabic answer) and in
+   English otherwise; "same" follows the UI language. Any other answer language
+   is named in the requirements instead of falling back to "same as the task". */
+function promptIsEnglish(v){
+  if(v.lang==='en') return true;
+  if(v.lang==='ar') return false;
+  return LANG!=='ar';
+}
+function answerLangLine(v, en){
+  if(v.lang==='en') return en ? 'Language: English' : 'لغة الإجابة: الإنجليزية';
+  if(v.lang==='ar') return en ? 'Language: Arabic (clear Modern Standard Arabic)' : 'لغة الإجابة: العربية الفصحى المبسّطة';
+  if(v.lang==='same' || !v.lang) return en ? 'Language: the same language the task is written in' : 'لغة الإجابة: نفس لغة المهمة المكتوبة';
+  const l=(typeof LANGS!=='undefined' ? LANGS : []).find(x=>x.code===v.lang);
+  const name=l ? (l.en+(l.native && l.native!==l.en ? ' ('+l.native+')' : '')) : v.lang;
+  return en ? 'Language: '+name : 'لغة الإجابة: '+name;
+}
+
+function buildText(v){
+  const en = promptIsEnglish(v);
+  const H = (ar,x)=> '## '+(en?x:ar);
+  const i = en?1:0;
+  const s=[];
+
+  s.push(H('الدور','ROLE'));
+  s.push((v.role || (en?'You are a highly skilled expert assistant':'أنت مساعد ذكي وخبير محترف في مهمتك'))+'.');
+  s.push(en ? 'Approach every task with accuracy, structure and professional rigor.'
+            : 'تعامل مع كل مهمة بدقة، ومنهجية، ومهنية عالية.');
+
+  s.push('\n'+H('المهمة','TASK'));
+  s.push(v.task || t('pre.task'));
+
+  if(v.context){ s.push('\n'+H('السياق والخلفية','CONTEXT')); s.push(bullets(lines(v.context))); }
+
+  if(v.audience){
+    s.push('\n'+H('الجمهور المستهدف','AUDIENCE'));
+    s.push(en? 'Write for this audience: '+v.audience+'.' : 'قدّم الإجابة بهذا الجمهور في بالك: '+v.audience+'.');
+  }
+
+  const req=[];
+  if(v.fmt.length) req.push(en? 'Format: '+v.fmt.map(k=>FMT[k]?FMT[k][1]:k).join(' + ')
+                              : 'الصيغة: '+v.fmt.map(k=>FMT[k]?FMT[k][0]:k).join(' + '));
+  if(v.length) req.push(en? 'Length: '+LEN_EN[v.length] : 'الطول: '+LEN_AR[v.length]);
+  req.push(answerLangLine(v, en));
+  s.push('\n'+H('متطلبات الإخراج','OUTPUT REQUIREMENTS'));
+  s.push(bullets(req));
+
+  if(v.tone.length){
+    s.push('\n'+H('النبرة والأسلوب','TONE'));
+    s.push('- '+v.tone.map(k=>TONE[k]?TONE[k][i]:k).join('\n- '));
+  }
+
+  if(ADDED_SKILLS.size && window.PE_SKILLS){
+    s.push('\n'+H('المهارات','SKILLS'));
+    s.push(Array.from(ADDED_SKILLS)
+      .map(id=>{ const sk=window.PE_SKILLS.byId[id]; return sk?sk.s[i]:''; })
+      .filter(Boolean).join('\n'));
+  }
+  if(v.constraints){
+    s.push('\n'+H('القيود والمتطلبات','CONSTRAINTS'));
+    s.push(lines(v.constraints).map((x,n)=>(n+1)+'. '+x).join('\n'));
+  }
+
+  if(v.avoid){ s.push('\n'+H('ما يجب تجنّبه','DO NOT')); s.push(bullets(lines(v.avoid).map(x=>'✗ '+x))); }
+
+  const method=[];
+  if(FLAGS.cot){
+    method.push(en
+      ? 'Analyze the task step by step before writing the final answer: show a short analysis separated by a divider, then give the final answer separately.'
+      : 'حلّل المهمة خطوة بخطوة قبل كتابة الناتج النهائي: اعرض التحليل باختصار في فاصل، ثم قدّم الإجابة النهائية منفصلة عنه.');
+  }
+  if(FLAGS.ask){
+    method.push(en
+      ? 'If any necessary information is missing, ask one specific, clear question instead of guessing, then wait for my answer before continuing.'
+      : 'إذا كانت أي معلومة ضرورية ناقصة، اطرح سؤالًا واحدًا محددًا وواضحًا بدل التخمين، ثم انتظر الرد قبل المتابعة.');
+  }
+  if(FLAGS.few && (v.in1||v.out1||v.in2||v.out2)){
+    method.push(en ? 'Follow the style and level of detail shown in the examples below in every output.'
+                   : 'التزم بأسلوب الأمثلة المرفقة أدناه في كل ناتج تقدّمه.');
+  }
+  if(FLAGS.direct){
+    method.push(en ? 'Start with the actual answer immediately — no greetings, no "Sure!", no repeated summary.'
+                   : 'ابدأ مباشرة بالإجابة الفعلية — بلا تحيات، بلا "بالتأكيد!"، وبلا ملخص مكرر.');
+  }
+  if(FLAGS.sources){
+    method.push(en ? 'Cite sources or references for non-obvious claims, and clearly mark anything that is an assumption.'
+                   : 'اذكر المصادر أو المراجع للمعلومات غير الشائعة، ووضّح بوضوح أي معلومة هي افتراض.');
+  }
+  if(FLAGS.alts){
+    method.push(en ? 'Provide 2 to 3 alternatives in a comparison table (pros / cons) and end with your recommended option.'
+                   : 'قدّم من 2 إلى 3 بدائل في جدول مقارنة (المزايا / العيوب) واختم بخياراتك الموصى بها.');
+  }
+  if(FLAGS.balanced){
+    method.push(en ? 'Present the supporting view and the opposing view before concluding with a balanced position.'
+                   : 'اعرض الحجة المؤيدة والحجة المعارضة قبل أن تستنتج موقفًا محايدًا ومتوازنًا.');
+  }
+  if(FLAGS.simple){
+    method.push(en ? 'Simplify the language for a beginner: short sentences, no jargon, explain any term at first use.'
+                   : 'بسّط اللغة لمستوى المبتدئ: جمل قصيرة، بلا مصطلحات معقدة، واشرح كل مصطلح عند أول ظهور له.');
+  }
+  if(FLAGS.plan){
+    method.push(en ? 'End with a numbered action plan: step, duration, owner and a clear success criterion for each.'
+                   : 'اختم بخطة تنفيذ مرقّمة: الخطوة، المدة، المسؤول، ومعيار نجاح واضح لكل خطوة.');
+  }
+  if(method.length){
+    s.push('\n'+H('طريقة العمل','METHOD'));
+    s.push(method.map((x,n)=>(n+1)+'. '+x).join('\n'));
+  }
+
+  if(FLAGS.few && (v.in1||v.out1||v.in2||v.out2)){
+    s.push('\n'+H('أمثلة مرجعية','FEW-SHOT EXAMPLES'));
+    let n=1;
+    if(FLAGS.few && (v.in1||v.out1)){ s.push('\n'+(en?'### Example ':'### المثال ')+n+'\n'+(en?'Input':'المدخل')+':\n'+(v.in1||'—')+'\n'+(en?'Expected output':'المخرجات المتوقعة')+':\n'+(v.out1||'—')); n++; }
+    if(v.in2||v.out2){ s.push('\n'+(en?'### Example ':'### المثال ')+n+'\n'+(en?'Input':'المدخل')+':\n'+(v.in2||'—')+'\n'+(en?'Expected output':'المخرجات المتوقعة')+':\n'+(v.out2||'—')); }
+  }
+
+  s.push('\n'+H('معايير النجاح','SUCCESS CRITERIA'));
+  s.push(bullets(en? [
+    '✅ The task is fully completed with nothing omitted.',
+    '✅ Accuracy: no invented facts, no unsupported claims.',
+    '✅ Every constraint and output requirement above is respected.',
+    '✅ Clarity: short sentences, logical structure, zero filler.',
+    '✅ Ready to use directly on the first attempt.'
+  ] : [
+    '✅ تحقيق المهمة المطلوبة بالكامل دون حذف جزء منها.',
+    '✅ الدقة: لا معلومات مخترعة ولا اجتهادات بلا أساس.',
+    '✅ الالتزام بكل القيود ومتطلبات الإخراج أعلاه.',
+    '✅ الوضوح: جمل قصيرة، تنظيم منطقي، بلا حشو أو كلام عام.',
+    '✅ جاهزية مباشرة للاستخدام من أول محاولة.'
+  ]));
+
+  const fin=[];
+  if(FLAGS.self){
+    fin.push(en
+      ? 'Before delivering the final result, review your own work and verify that every requirement above is met, fix any error or contradiction, then output only the final version.'
+      : 'قبل تقديم النتيجة النهائية: راجع عملك بنفسك وتأكد أن جميع متطلباتي مستوفاة، وصحّح أي خطأ أو تعارض، ثم قدّم النسخة النهائية فقط.');
+  }
+  fin.push(en ? 'Deliver the result in a single complete message, well organized and ready to use.'
+              : 'قدّم النتيجة في رسالة واحدة مكتملة، منظّمة، وجاهزة للاستخدام مباشرة.');
+  fin.push(en? 'Start now.' : 'ابدأ الآن.');
+  s.push('\n'+H('تعليمات أخيرة','FINAL INSTRUCTIONS'));
+  s.push(fin.map((x,n)=>(n+1)+'. '+x).join('\n'));
+
+  return applyModelTuning(s.join('\n'));
+}
+
+function findGaps(){
+  const v=readV();
+  return GAP_RULES.filter(r=>{ try{ return r.when(v); }catch(e){ return false; } });
+}
+
+function phasePlan(n){
+  n = Math.max(1, Math.min(6, n|0));
+  switch(n){
+    case 1: return ['all'];
+    case 2: return [2,5];        /* draft -> final            */
+    case 3: return [0,2,5];      /* research -> draft -> final */
+    case 4: return [0,1,2,5];    /* research -> outline -> draft -> final */
+    case 5: return [0,1,2,4,5];  /* ... -> review -> final    */
+    default: return [0,1,2,3,4,5];
+  }
+}
+
+function tokenEstimate(text){
+  if(!text) return 0;
+  const cjk = (text.match(/[\u3000-\u9fff\u3040-\u30ff\uac00-\ud7af]/g)||[]).length;
+  const rest = text.length - cjk;
+  return Math.round(cjk + rest/4);
+}
+
+function costEstimate(tokens){
+  return TOKEN_PRICES.map(m => ({
+    id:m.id, label:m.label,
+    usd: +(tokens/1000 * (m.in + m.out)/2).toFixed(2)
+  }));
+}
+
+/* ================= Suggestions ================= */
+function suggestionSource(){
+  const v=readV();
+  return [v.task,v.context,v.role,v.audience,v.constraints].filter(Boolean).join(' ');
+}
+
+function buildSuggestions(){
+  const out=[];
+  const src=suggestionSource();
+  if(!src.trim()) return out;
+
+  /* 1. a skill that fits */
+  if(window.PE_SKILLS){
+    const f=window.PE_SKILLS.find(src,1);
+    if(f.length){
+      const s=window.PE_SKILLS.byId[f[0].id];
+      if(s) out.push({ kind:'skill', id:s.id, title:s.n, text:s.s, action:'skill' });
+    }
+  }
+  /* 2. the commands that fit */
+  if(window.PE_COMMANDS){
+    const f=window.PE_COMMANDS.find(src,3);
+    f.forEach(x=>{
+      const c=window.PE_COMMANDS.byId[x.id];
+      if(c) out.push({ kind:'cmd', id:c.c, title:c.c+' · '+c.n, text:c.d, action:'cmd' });
+    });
+  }
+  /* 3. the gaps in the prompt */
+  try{
+    findGaps().slice(0,3).forEach(g=>{
+      out.push({ kind:'fix', id:g.id, title:g.fixText, text:g, action:'fix', fix:g.fix });
+    });
+  }catch(e){}
+  /* 4. the tool that fits best */
+  if(window.PE_BEST){
+    const b=window.PE_BEST.find(src);
+    if(b) out.push({ kind:'tool', id:b.id, title:b.best, text:b.d, action:'tool', link:b.link });
+  }
+  return out;
+}
+
+function collectVars(){
+  const seen = new Map();
+  VAR_FIELDS.forEach(id=>{
+    const el=$(id); if(!el) return;
+    for(const m of (el.value||'').matchAll(VAR_RE)) if(!seen.has(m[1])) seen.set(m[1],'');
+  });
+  MANUAL_VARS.forEach(n=>{ if(n && !seen.has(n)) seen.set(n,''); });
+  return [...seen.keys()];
+}
+
+function substituteVars(text){
+  if(!text) return text;
+  const vals={};
+  document.querySelectorAll('#varFields input').forEach(i=>vals[i.dataset.var]=i.value);
+  return text.replace(VAR_RE,(all,name)=> (vals[name] && vals[name].trim()) ? vals[name].trim() : all);
+}
+
+function skillsSourceText(){
+  return ['task','context','role','audience']
+    .map(id=>{ const el=$(id); return el?el.value:''; }).join(' ');
+}
+
+/* ================= Dates ================= */
+/* the date and time in the UI language (it used to be Arabic or English only) */
+function fmtDate(ts){
+  const loc = LANG==='ar' ? 'ar-EG' : (LANG==='en' ? 'en-GB' : LANG);
+  const d=new Date(ts);
+  return d.toLocaleDateString(loc)+' '+d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});
+}
+
+/* ================= Typing speed ================= */
+/* render() rebuilds the prompt, the gaps, the stages, the suggestions and the
+   skills list: on every key that was the main cost of typing. Typing now waits
+   for a short pause; "change" (leaving the field) still renders at once. */
+function debounce(fn, ms){
+  let id=0;
+  const d=()=>{ clearTimeout(id); id=setTimeout(()=>{ id=0; fn(); }, ms); };
+  d.cancel=()=>{ clearTimeout(id); id=0; };
+  d.flush=()=>{ if(id){ d.cancel(); fn(); } };
+  return d;
+}
+const renderSoon = debounce(()=>render(), 90);
+function renderNow(){ renderSoon.cancel(); render(); }
+
+/* =========================================================================
+   Saved work: the draft is kept between visits, prompts can be saved to a
+   library (and reopened as your own templates), and everything can be
+   exported to one JSON file and imported on another device.
+   These helpers use the element ids both apps share.
+   ========================================================================= */
+const FORM_FIELDS = ['task','role','context','audience','constraints','avoid','length','lang',
+  'in1','out1','in2','out2','imgTask','imgStyle','imgAr','imgArCustom','imgNeg'];
+const LIB_KEY = 'pe_lib', DRAFT_KEY = 'pe_draft', LIB_MAX = 200;
+
+function storeGet(key, fallback){
+  try{ const v=JSON.parse(localStorage.getItem(key)); return v==null ? fallback : v; }catch(e){ return fallback; }
+}
+function storeSet(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); return true; }catch(e){ return false; }
+}
+
+/* everything the form holds, as plain data */
+function captureState(){
+  const f={};
+  FORM_FIELDS.forEach(id=>{ const el=$(id); if(el) f[id]=el.value; });
+  return { v:1, f, tone:getChips('toneChips'), fmt:getChips('fmtChips'),
+           flags:Object.assign({}, FLAGS), model:TARGET_MODEL, skills:Array.from(ADDED_SKILLS) };
+}
+/* puts a captured state back; anything of the wrong type is skipped, not trusted */
+function restoreState(s){
+  if(!s || typeof s!=='object') return false;
+  const f = (s.f && typeof s.f==='object') ? s.f : {};
+  FORM_FIELDS.forEach(id=>{
+    const el=$(id); if(!el || typeof f[id]!=='string') return;
+    if(el.tagName==='SELECT' && !Array.prototype.some.call(el.options, o=>o.value===f[id])) return;
+    el.value=f[id].slice(0, 20000);
+  });
+  const strs = a => Array.isArray(a) ? a.filter(x=>typeof x==='string') : [];
+  setChips('toneChips', strs(s.tone));
+  setChips('fmtChips', strs(s.fmt));
+  if(s.flags && typeof s.flags==='object'){
+    Object.keys(FLAGS).forEach(k=>{ if(typeof s.flags[k]==='boolean') setFlag(k, s.flags[k]); });
+  }
+  if(typeof s.model==='string' && MODEL_TUNE[s.model]){
+    TARGET_MODEL=s.model;
+    const m=$('targetModel'); if(m) m.value=s.model;
+  }
+  ADDED_SKILLS.clear(); strs(s.skills).forEach(id=>ADDED_SKILLS.add(id));
+  renderNow();
+  return true;
+}
+
+/* ---- the draft: saved a moment after each change, restored on start ---- */
+const saveDraftSoon = debounce(()=>storeSet(DRAFT_KEY, captureState()), 400);
+const DRAFT_SKIP = ['length','lang','imgStyle','imgAr'];
+function restoreDraft(){
+  const s=storeGet(DRAFT_KEY, null);
+  const f=s && s.f;
+  /* only worth restoring (and announcing) when the user had typed something */
+  if(!f || !FORM_FIELDS.some(id=>!DRAFT_SKIP.includes(id) && typeof f[id]==='string' && f[id].trim())) return false;
+  restoreState(s);
+  toast(t('draft.restored'));
+  return true;
+}
+
+/* ---- the library ---- */
+function libRead(){
+  const l=storeGet(LIB_KEY, []);
+  return Array.isArray(l) ? l.filter(x=>x && typeof x==='object' && typeof x.id==='string') : [];
+}
+function libWrite(list){
+  /* pinned first, then newest; the cap drops the oldest unpinned */
+  list.sort((a,b)=>(!!b.pin - !!a.pin) || (b.t - a.t));
+  return storeSet(LIB_KEY, list.slice(0, LIB_MAX));
+}
+function libSave(name){
+  renderSoon.flush();
+  const v=readV();
+  const title=((name||'').trim() || v.task || t('msg.noTitle')).slice(0, 80);
+  const list=libRead();
+  list.unshift({ id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+                 name:title, t:Date.now(), pin:false, p:CURRENT, s:captureState() });
+  if(!libWrite(list)){ toast(t('data.full')); return false; }
+  toast(t('lib.saved'));
+  return true;
+}
+function libUpdate(id, fn){
+  const list=libRead(); const it=list.find(x=>x.id===id); if(!it) return;
+  fn(it); libWrite(list);
+}
+function libDelete(id){ libWrite(libRead().filter(x=>x.id!==id)); }
+function libLoad(id){
+  const it=libRead().find(x=>x.id===id); if(!it) return;
+  if(restoreState(it.s)) toast(t('lib.loaded'));
+}
+
+/* draws the library into box; the rows are built with textContent only */
+function renderLibrary(box, query){
+  if(!box) return;
+  const q=(query||'').trim().toLowerCase();
+  const list=libRead().filter(x=>!q || (String(x.name)+' '+String(x.p||'')).toLowerCase().includes(q));
+  box.replaceChildren();
+  if(!list.length){
+    const e=document.createElement('div'); e.className='empty'; e.textContent=q ? t('lib.nomatch') : t('lib.empty');
+    box.appendChild(e); return;
+  }
+  const btn=(cls, icon, title, fn)=>{
+    const b=document.createElement('button'); b.type='button'; b.className=cls;
+    b.innerHTML=hi(icon); b.title=title; b.setAttribute('aria-label', title); b.onclick=fn; return b;
+  };
+  const redraw=()=>renderLibrary(box, query);
+  list.forEach(it=>{
+    const row=document.createElement('div'); row.className='hitem lib-item'+(it.pin?' pinned':'');
+    const txt=document.createElement('div'); txt.className='ht'; txt.textContent=String(it.name);
+    const hm=document.createElement('span'); hm.className='hm'; hm.textContent=fmtDate(it.t);
+    const pin=btn('btn small ghost lib-pin', 'star', t('lib.pin'), ()=>{ libUpdate(it.id, x=>{ x.pin=!x.pin; }); redraw(); });
+    pin.setAttribute('aria-pressed', String(!!it.pin));
+    row.append(txt, hm,
+      btn('btn small', 'document-text', t('lib.load'), ()=>libLoad(it.id)),
+      btn('btn small ghost', 'clipboard-document', t('lib.copy'), ()=>copyText(String(it.p||''))),
+      pin,
+      btn('btn small ghost', 'x-mark', t('lib.del'), ()=>{ libDelete(it.id); redraw(); }));
+    box.appendChild(row);
+  });
+}
+
+/* ---- export / import ---- */
+function exportData(){
+  const data={ app:'prompt-engineer', v:1, at:new Date().toISOString(),
+               lib:libRead(), vars:MANUAL_VARS, hist:storeGet('pe_hist', []) };
+  download('prompt-engineer-backup.json', JSON.stringify(data, null, 1));
+}
+/* the file comes from outside: check every field and keep only what fits.
+   Returns how many items were added, or -1 when the file is not a backup. */
+function importData(text){
+  let d;
+  try{ d=JSON.parse(text); }catch(e){ return -1; }
+  if(!d || typeof d!=='object' || d.app!=='prompt-engineer') return -1;
+  const str=(x,n)=>typeof x==='string' ? x.slice(0,n) : '';
+  let added=0;
+  if(Array.isArray(d.lib)){
+    const list=libRead(), have=new Set(list.map(x=>x.id));
+    d.lib.slice(0, LIB_MAX).forEach(x=>{
+      if(!x || typeof x!=='object' || typeof x.id!=='string' || !x.id || have.has(x.id)) return;
+      list.push({ id:str(x.id,40), name:str(x.name,80) || t('msg.noTitle'),
+                  t:Number.isFinite(x.t) ? x.t : Date.now(), pin:x.pin===true,
+                  p:str(x.p,50000), s:(x.s && typeof x.s==='object') ? x.s : null });
+      have.add(x.id); added++;
+    });
+    libWrite(list);
+  }
+  if(Array.isArray(d.vars)){
+    d.vars.forEach(v=>{
+      const n=str(v,60).trim();
+      if(n && !MANUAL_VARS.includes(n)){ MANUAL_VARS.push(n); added++; }
+    });
+    saveManualVars();
+  }
+  renderNow();
+  return added;
+}
+/* opens the file picker and imports the chosen file (5 MB at most) */
+function pickImport(done){
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='.json,application/json';
+  inp.onchange=()=>{
+    const f=inp.files && inp.files[0]; if(!f) return;
+    if(f.size > 5*1024*1024){ toast(t('data.bad')); return; }
+    f.text().then(txt=>{
+      const n=importData(txt);
+      toast(n<0 ? t('data.bad') : t('data.imported').replace('{n}', n));
+      if(done) done(n);
+    });
+  };
+  inp.click();
+}
+
+/* ---- open the prompt in an AI tool ---- */
+/* the tool opens with the prompt in its box; the prompt is copied as well,
+   because a long prompt does not fit in a link and has to be pasted */
+const OPEN_TOOLS = [
+  {id:'chatgpt',    name:'ChatGPT',    url:'https://chatgpt.com/',              q:'?q='},
+  {id:'claude',     name:'Claude',     url:'https://claude.ai/new',             q:'?q='},
+  {id:'perplexity', name:'Perplexity', url:'https://www.perplexity.ai/search', q:'?q='}
+];
+const OPEN_URL_MAX = 6000;
+function openInTool(id){
+  const tool=OPEN_TOOLS.find(x=>x.id===id); if(!tool) return;
+  renderSoon.flush();
+  const q=encodeURIComponent(CURRENT), fits=q.length<=OPEN_URL_MAX;
+  window.open(fits ? tool.url+tool.q+q : tool.url, '_blank', 'noopener');
+  copy(CURRENT);
+  toast(fits ? t('open.toast') : t('open.long'));
+}
+/* fills a container with one button per tool */
+function renderOpenTools(box){
+  if(!box) return;
+  box.replaceChildren();
+  OPEN_TOOLS.forEach(tool=>{
+    const b=document.createElement('button'); b.type='button'; b.className='btn small ghost';
+    b.innerHTML=hi('share'); b.append(' '+tool.name);
+    b.title=t('open.title')+' '+tool.name;
+    b.onclick=()=>openInTool(tool.id);
+    box.appendChild(b);
+  });
+}
+
+/* ---- glass (transparency) on or off: off for slow GPUs, or by the OS setting ---- */
+function applyGlass(on){
+  document.documentElement.dataset.glass = on ? 'on' : 'off';
+  document.querySelectorAll('[data-glass-btn]').forEach(b=>b.setAttribute('aria-pressed', String(!on)));
+}
+function initGlass(){
+  let on=storeGet('pe_glass', null);
+  if(typeof on!=='boolean') on = !(window.matchMedia && matchMedia('(prefers-reduced-transparency: reduce)').matches);
+  applyGlass(on);
+}
+function toggleGlass(){
+  const on = document.documentElement.dataset.glass==='off';
+  applyGlass(on); storeSet('pe_glass', on);
+}
+
+/* copies without touching the prompt history (the apps' copy() records CURRENT) */
+function copyText(text){
+  const ok=()=>toast(t('msg.copy'));
+  const old=()=>{
+    const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); ok(); }catch(e){}
+    ta.remove();
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, old);
+  else old();
+}
