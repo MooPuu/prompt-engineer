@@ -901,3 +901,18 @@ html[data-glass="off"][data-theme="dark"]:root .appbar,html[data-glass="off"][da
 .lib-pin[aria-pressed="true"]{color:var(--amber)}
 .open-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .open-tools .btn{flex:1 1 auto}
+
+/* ---------------- Dialog (compare) ---------------- */
+.pe-dialog{width:min(560px,94vw);max-height:84vh;padding:0;border:1px solid var(--lg-edge,var(--line));border-radius:20px;
+  background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+html[data-theme="dark"] .pe-dialog{background:#141b2c}
+.pe-dialog::backdrop{background:rgba(5,8,20,.5)}
+.pe-dialog-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.pe-dialog-h b{flex:1}
+.pe-dialog-b{padding:12px 14px 16px;overflow:auto;max-height:calc(84vh - 60px)}
+pre.diff{margin:0;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.75;unicode-bidi:plaintext}
+pre.diff .add{display:block;background:rgba(61,220,151,.18)}
+pre.diff .del{display:block;background:rgba(255,122,133,.18);text-decoration:line-through}
+pre.diff .same{display:block;opacity:.7}
+.lib-rename{flex:1 1 100%;min-width:0}
+html pre.out-p{font-size:var(--pv-font,13px)}

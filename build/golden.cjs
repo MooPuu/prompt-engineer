@@ -62,6 +62,9 @@ const COLLECT = `(async () => {
       }
     }
   }
+  /* the library's compare view: a line diff, checked on a known case */
+  const dl = diffLines('a\\nb\\nc', 'a\\nc\\nd').map(x => x.join('')).join('|');
+  out['self|diffLines'] = dl === ' a|-b| c|+d' ? 'ok' : 'BAD ' + dl;
   return out;
 })()`;
 

@@ -81,7 +81,7 @@ The web app needs no build — open `index.html` or serve the folder.
 index.html        the desktop page (markup only)
 desktop.js        the desktop UI
 core.js           the prompt engine and its data, shared with mobile/
-i18n.js           the shared dictionary — 10 languages, 522 keys
+i18n.js           the shared dictionary — 10 languages, 539 keys
 themes.css        the two themes
 main.js           the Electron entry point
 skills.js         the skills library — 105 skills in six shelves

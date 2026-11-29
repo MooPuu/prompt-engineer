@@ -852,3 +852,38 @@ html[data-glass="off"][data-theme="light"] .topbar,html[data-glass="off"][data-t
 .open-tools{display:inline-flex;gap:6px;flex-wrap:wrap}
 #libCard .hist{max-height:300px}
 #libCard .hint{margin-top:10px}
+
+/* ---------------- Builder toolbar ---------------- */
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile:disabled{opacity:.45;cursor:not-allowed;transform:none}
+@media(max-width:1320px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------------- Output card: view tools, actions, open in ---------------- */
+.pv-tools{display:inline-flex;gap:4px}
+.pv-tools .btn{padding:6px 8px}
+.pv-actions{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.pv-actions #btnCopy{order:-1}
+.pv-open{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.pv-open-l{font-size:12px;font-weight:700;color:var(--muted)}
+html pre.prompt{font-size:var(--pv-font,13.5px)}
+
+/* full screen: the output card covers the window */
+.card.pv-full{position:fixed;inset:14px;z-index:300;display:flex;flex-direction:column;overflow:hidden}
+.card.pv-full pre.prompt{flex:1;max-height:none;min-height:0}
+body.has-full{overflow:hidden}
+
+/* ---------------- Dialog (compare) ---------------- */
+.pe-dialog{width:min(900px,92vw);max-height:86vh;padding:0;border:1px solid var(--lg-edge,var(--line2));border-radius:20px;
+  background:var(--panel,#141a2d);color:var(--txt);box-shadow:var(--shadow)}
+[data-theme="light"] .pe-dialog{background:#fff}
+:root:not([data-theme="light"]) .pe-dialog{background:#141a2d}
+.pe-dialog::backdrop{background:rgba(5,8,20,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pe-dialog-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.pe-dialog-h b{flex:1;font-size:15px}
+.pe-dialog-b{padding:12px 16px 16px;overflow:auto;max-height:calc(86vh - 60px)}
+pre.diff{margin:0;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Tajawal',monospace;
+  font-size:13px;line-height:1.8;direction:auto;unicode-bidi:plaintext}
+pre.diff .add{display:block;background:rgba(61,220,151,.16);color:var(--txt)}
+pre.diff .del{display:block;background:rgba(255,122,133,.16);color:var(--txt);text-decoration:line-through;text-decoration-color:rgba(255,122,133,.6)}
+pre.diff .same{display:block;opacity:.7}
+.lib-rename{flex:1 1 100%;min-width:0}
