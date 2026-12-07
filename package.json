@@ -1,6 +1,6 @@
 {
   "name": "prompt-engineer",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Prompt builder for AI tools - desktop, web and Android - in 10 languages",
   "author": "Mahdi Kareem",
   "license": "MIT",
@@ -19,7 +19,8 @@
     "build:icons": "node build/make-icon.mjs",
     "sync": "node build/sync-mobile.mjs",
     "verify": "node build/verify-build.mjs",
-    "smoke": "node build/smoke-test.mjs"
+    "smoke": "node build/smoke-test.mjs",
+    "golden": "electron build/golden.cjs"
   },
   "devDependencies": {
     "electron": "^33.4.11",
@@ -44,6 +45,8 @@
       "commands.js",
       "bests.js",
       "icons.js",
+      "core.js",
+      "desktop.js",
       "main.js",
       "prompt-engineer-icon.png",
       "package.json",

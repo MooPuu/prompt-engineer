@@ -30,6 +30,8 @@ function createWindow() {
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
+      /* the page needs no Node at all: run it in the OS sandbox */
+      sandbox: true,
       spellcheck: false,
       /* never open DevTools for a real user in a shipped build */
       devTools: !app.isPackaged

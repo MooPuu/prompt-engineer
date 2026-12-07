@@ -5,7 +5,7 @@ Build a complete, professional AI prompt in a few clicks — in **10 languages**
 ![Prompt Engineer](./build/social-preview.png)
 
 [![Live](https://img.shields.io/badge/Live-🟢-6c8cff?style=flat-square)](https://moopuu.github.io/prompt-engineer/)
-[![v3.0.0](https://img.shields.io/badge/release-v3.0.0-3ddc97?style=flat-square)](https://github.com/MooPuu/prompt-engineer/releases/tag/v3.0.0)
+[![v3.1.0](https://img.shields.io/badge/release-v3.1.0-3ddc97?style=flat-square)](https://github.com/MooPuu/prompt-engineer/releases/tag/v3.1.0)
 [![MIT](https://img.shields.io/badge/license-MIT-9b6cff?style=flat-square)](./LICENSE)
 
 ## 🔗 Links
@@ -14,8 +14,8 @@ Build a complete, professional AI prompt in a few clicks — in **10 languages**
 |---|---|
 | 🌐 Web app | **moopuu.github.io/prompt-engineer/** |
 | 📱 Mobile UI | **moopuu.github.io/prompt-engineer/mobile/** |
-| 📦 Installers + APK | **releases/tag/v3.0.0** |
-| 🆕 What's new in v3.0 | **[release notes](https://github.com/MooPuu/prompt-engineer/releases/tag/v3.0.0)** |
+| 📦 Installers + APK | **releases/tag/v3.1.0** |
+| 🆕 What's new in v3.1 | **[release notes](https://github.com/MooPuu/prompt-engineer/releases/tag/v3.1.0)** |
 
 ## 🧰 What it does
 
@@ -36,7 +36,7 @@ Build a complete, professional AI prompt in a few clicks — in **10 languages**
 
 ## 🌍 10 languages
 
-All **489 UI strings** are translated in all ten languages — section titles, labels, placeholders,
+All **539 UI strings** are translated in all ten languages — section titles, labels, placeholders,
 quality messages, all 47 tone names, all 36 formats, all 62 preset names, the whole skills and
 commands library, and the best-tools table. Direction switches automatically: **RTL** for العربية and فارسی, **LTR** for the other eight.
 
@@ -52,10 +52,10 @@ commands library, and the best-tools table. Direction switches automatically: **
 
 | File | Use it when |
 |---|---|
-| `Prompt-Engineer-Portable-v3.0.0.exe` | no install — run from a USB stick |
-| `Prompt-Engineer-Setup-v3.0.0.exe` | standard Windows install (custom path, shortcuts) |
-| `Prompt-Engineer-Setup-v3.0.0.msi` | managed / company Windows install |
-| `Prompt-Engineer-v3.0.0.apk` | Android — installs over any earlier build |
+| `Prompt-Engineer-Portable-v3.1.0.exe` | no install — run from a USB stick |
+| `Prompt-Engineer-Setup-v3.1.0.exe` | standard Windows install (custom path, shortcuts) |
+| `Prompt-Engineer-Setup-v3.1.0.msi` | managed / company Windows install |
+| `Prompt-Engineer-v3.1.0.apk` | Android — installs over any earlier build |
 
 > Windows: the files are self-signed — **More info → Run**.
 > Android: allow *Unknown sources* once; the app then opens fullscreen.
@@ -78,8 +78,10 @@ The web app needs no build — open `index.html` or serve the folder.
 ## 📁 Structure
 
 ```
-index.html        the desktop app (UI, builder, prompt data)
-i18n.js           the shared dictionary — 10 languages, 489 keys
+index.html        the desktop page (markup only)
+desktop.js        the desktop UI
+core.js           the prompt engine and its data, shared with mobile/
+i18n.js           the shared dictionary — 10 languages, 539 keys
 themes.css        the two themes
 main.js           the Electron entry point
 skills.js         the skills library — 105 skills in six shelves
@@ -87,10 +89,14 @@ commands.js       the slash-command library — 93 commands for eight programs
 bests.js          the capability rankings and their sources
 anim.js           the Lottie animations
 lottie.min.js     the Lottie player
-mobile/           the phone PWA (index.html, app.js, data.js, sw.js, manifest)
+mobile/           the phone PWA (index.html, ui.js, core.js copy, sw.js, manifest)
 build/            the icon, the social preview and the build tools
 dist/             the built installers
 ```
+
+Before and after a change to the engine, run `npm run golden`: it builds every
+preset in three languages on both apps and compares the result with `build/golden/`. Run it
+with `npm run golden -- --update` only when a change to the prompt text is intended.
 
 `mobile/` keeps its own copy of the shared libraries so the phone PWA works when the folder is
 deployed on its own — run `npm run sync` after changing any of them.
