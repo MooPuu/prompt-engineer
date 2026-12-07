@@ -7,7 +7,7 @@
 | 🌐 Web app | **https://moopuu.github.io/prompt-engineer/** |
 | 📱 Mobile UI | **https://moopuu.github.io/prompt-engineer/mobile/** |
 | 🖥 Desktop | Windows installer, MSI or portable EXE |
-| 🤖 Android | Fullscreen TWA — the [v3.0.0 APK](https://github.com/MooPuu/prompt-engineer/releases/tag/v3.0.0) loads the live web app, so it needs no reinstall |
+| 🤖 Android | Fullscreen app (TWA) — `Prompt-Engineer-v3.1.0.apk` |
 
 ---
 
@@ -18,8 +18,14 @@
 | `Prompt-Engineer-Portable-v3.1.0.exe` | No install — run it straight from a USB stick |
 | `Prompt-Engineer-Setup-v3.1.0.exe` | Standard Windows install (custom path, shortcuts) |
 | `Prompt-Engineer-Setup-v3.1.0.msi` | Managed / company Windows install |
+| `Prompt-Engineer-v3.1.0.apk` | Android — fullscreen app |
 
 > **Windows:** the files are not code-signed, so Windows SmartScreen shows a blue dialog — *More info → Run anyway*.
+>
+> **Android:** this APK is signed with a **new key**, so Android will not install it over v3.0.0 or older —
+> **uninstall the old Prompt Engineer app first**, then install this one. Allow *Unknown sources* once.
+> Already have v3.0.0 and don't want to reinstall? You don't have to: it loads the live web app, so it
+> already shows everything in v3.1.0.
 
 ---
 
@@ -89,7 +95,11 @@ and a wider tablet layout.
 86937D7605324ACDF43A8A4161C7F3C701C78C512AF8BD09CDC43BA4C6BC2AE8  Prompt-Engineer-Portable-v3.1.0.exe
 F4CE844390F6BE79FD12F30CC6006899B5B27C6A050042DA909A4D0A42F3F701  Prompt-Engineer-Setup-v3.1.0.exe
 D08BCDA7A4FC5E17230FC3667777E63D7D5D69F1C36BD9D569A9A54C957BA652  Prompt-Engineer-Setup-v3.1.0.msi
+70F8B9D88C2EA6DF01A87808F6B22C6C14B027E8991384AD9DBD943FE0976D49  Prompt-Engineer-v3.1.0.apk
 ```
+
+Android signing certificate (SHA-256):
+`87:B5:17:BE:2E:15:0A:81:08:E2:FB:2F:16:C1:83:CD:67:17:52:31:99:4C:57:BE:8F:6E:80:98:F3:20:C8:50`
 
 Check a download in PowerShell: `Get-FileHash .\Prompt-Engineer-Setup-v3.1.0.exe`
 

@@ -16,3 +16,9 @@ desktop.ini
 
 # Electron
 *.asar
+
+# Android (Bubblewrap): keep only the config in git, never the signing key
+android/*
+!android/twa-manifest.json
+*.keystore
+*.jks
