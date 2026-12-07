@@ -30,7 +30,7 @@
   "build": {
     "appId": "com.mahdikareem.promptengineer",
     "productName": "Prompt Engineer",
-    "copyright": "© 2026 Mahdi Kareem — All rights reserved",
+    "copyright": "© 2026 Mahdi Kareem — MIT License",
     "directories": {
       "output": "dist",
       "buildResources": "build"
