@@ -1,15 +1,13 @@
-# 🚀 Prompt Engineer v3.0.0
+# 🚀 Prompt Engineer v3.1.0
 
-**10 languages. One prompt builder. Every platform.**
-
-Build a complete, professional AI prompt in a few clicks — in **any of 10 languages** — on desktop, web or phone.
+**A prompt library, undo, compare — and one engine for desktop and phone.**
 
 | | |
 |---|---|
 | 🌐 Web app | **https://moopuu.github.io/prompt-engineer/** |
 | 📱 Mobile UI | **https://moopuu.github.io/prompt-engineer/mobile/** |
 | 🖥 Desktop | Windows installer, MSI or portable EXE |
-| 🤖 Android | Fullscreen TWA — upgrades over any earlier build |
+| 🤖 Android | Fullscreen TWA — the [v3.0.0 APK](https://github.com/MooPuu/prompt-engineer/releases/tag/v3.0.0) loads the live web app, so it needs no reinstall |
 
 ---
 
@@ -17,138 +15,83 @@ Build a complete, professional AI prompt in a few clicks — in **any of 10 lang
 
 | File | Use it when |
 |---|---|
-| `Prompt-Engineer-Portable-v3.0.0.exe` | No install — run it straight from a USB stick |
-| `Prompt-Engineer-Setup-v3.0.0.exe` | Standard Windows install (custom path, shortcuts) |
-| `Prompt-Engineer-Setup-v3.0.0.msi` | Managed / company Windows install |
-| `Prompt-Engineer-v3.0.0.apk` | Android — upgrades in place over v1.5 / v2.0 / v2.1 / v2.2 |
+| `Prompt-Engineer-Portable-v3.1.0.exe` | No install — run it straight from a USB stick |
+| `Prompt-Engineer-Setup-v3.1.0.exe` | Standard Windows install (custom path, shortcuts) |
+| `Prompt-Engineer-Setup-v3.1.0.msi` | Managed / company Windows install |
 
-> **Windows:** the installers are self-signed, so Windows SmartScreen shows a blue dialog — *More info → Run anyway*.
-> **Android:** allow *Unknown sources* once. The app then launches fullscreen with no browser chrome.
+> **Windows:** the files are not code-signed, so Windows SmartScreen shows a blue dialog — *More info → Run anyway*.
 
 ---
 
-## 🌍 10 languages
+## ✨ What is new in v3.1.0
 
-| | | | | |
-|---|---|---|---|---|
-| العربية | English | فارسی | Svenska | Deutsch |
-| Русский | 中文 | Türkçe | Français | Español |
+### 📚 A prompt library
 
-All **489 UI strings** are translated in every language — section titles, field labels,
-placeholders, quality messages, all **47 tone** names, all **36 output formats**, all **62 preset**
-names, the whole skills and commands library and the best-tools table.
-Direction switches automatically: **RTL** for العربية and فارسی, **LTR** for the other eight.
+Save any prompt, search it, pin the ones you use most, rename them, and reopen one as a template.
+The whole library exports to JSON and imports back, with every file checked before it is loaded.
 
-> Preset **bodies** (the ready-made task, role, audience and constraint text) stay Arabic + English
-> by design, so prompt quality is identical in every language.
+### ↩️ Undo and redo for the whole form
 
----
+**Ctrl+Z / Ctrl+Y** (outside a text field) step back and forward through every change to the form —
+a preset you clicked by mistake or a field you cleared is one key away.
 
-## ✨ What is new in v3.0.0
+### 🔍 Compare
 
-### 🌗 A real day/night switch
+Pick a saved prompt and see it line by line against the one you are building: lines only in the saved
+prompt are struck through, lines only in the current one are green.
 
-The theme picker is a Lottie slider now. The handle travels to the **left** for the night theme and
-back to the **right** for the day theme, and the theme only changes **once the movement is over** —
-so you always see which theme you are going to.
+### 🖥 A cleaner desktop
 
-### 🗂 A skills library — 105 skills, six shelves
+- The top bar keeps only the global controls. The builder card has **auto-complete, undo, redo and
+  clear**; the output card is split into view tools, actions (**copy, save, .txt, .md**) and
+  **open in ChatGPT / Claude / Perplexity**. The duplicate copy and download buttons are gone.
+- **Full-screen preview** (Esc to leave) and a **preview text size** control.
+- **Keyboard shortcuts** for the common actions.
+- One icon set across both apps; wrong icons fixed (clear was a refresh arrow, the three AI tools
+  shared one icon), and every icon-only button has a spoken label for screen readers.
 
-`🎨 Design & UI` · `✍️ Writing & Docs` · `📈 Marketing & SEO` · `🖼️ Images & Video` ·
-`📊 Planning & Data & Analytics` · `⚡️ Productivity`
+### 💾 Draft autosave
 
-Every skill is a reusable prompt ingredient. The app scores them against the task you are typing
-and **moves the matching ones to the top**, highlighted with a star. One click adds the skill to
-the prompt.
+What you type is kept, so closing the window or the tab no longer loses a half-built prompt.
 
-### ⌘ A slash-command library — 93 commands
+### 🪟 Liquid glass
 
-`/eli5` · `/deepdive` · `/factcheck` · `/redteam` · `/viralhook` · `/decisionmatrix`… each one
-short, direct and good for exactly one job.
-
-Every command carries the **exact string to paste**, for **eight AI programs** — ChatGPT, Claude,
-Gemini, Copilot, Perplexity, DeepSeek, Qwen and Llama. The programs that have no slash commands
-get the plain-text equivalent instead, and the app suggests one command for the prompt you are
-writing right now.
-
-### 🏆 Which tool is the best for this?
-
-Sixteen capabilities — coding, writing, reasoning, research, math, images, video, web, UI, data,
-long context, tool calling, speed, price, open weights, video scripts — each with the live winner
-from the public leaderboards, the alternatives, and a link to the ranking it came from.
-
-| Capability | Winner |
-|---|---|
-| Coding & programming | **Claude Opus 5.5** (Anthropic) |
-| Writing & articles | **Qwen3-235B-A22B-Thinking-2507** (Alibaba) |
-| Image generation & editing | **GPT Image 2** (OpenAI) |
-| Video creation | **Kling v3** (Kuaishou) |
-| Research & analysis | **Kimi K3** (Moonshot AI) |
-| UI design | **GPT-5.6 Sol** (OpenAI) |
-| Data analysis & Excel | **ChatGPT for Excel** (OpenAI) |
-| Tool calling & integration | **Claude Sonnet 5.5** (Anthropic) |
-
-### 💡 Suggestions
-
-A panel at the bottom of the builder that reads your prompt and offers four kinds of help: a
-**skill** to add, **commands** to copy, **improvements** to apply, and the **tool** that fits best.
-
-### 🔢 A token banner
-
-Under the generated prompt: the **input tokens** and the **predicted output tokens** (≈ 1.8× the
-prompt length), so you know what the request will cost before you send it.
-
-### 🕘 A prompt history
-
-A new tab on the phone. Every prompt you copy is saved; you can view it, copy it again, filter it
-or delete it.
-
-### 📚 The 62 presets are now categorised
-
-The same six shelves act as buttons, and every preset sits inside the one that matches it.
-
-### ✈️ The paper plane
-
-The mobile hero card carries a Lottie paper plane that flies above the progress bar and follows
-the text direction.
-
----
-
-## 🧹 What was removed
-
-- **The neon theme.** Two themes are enough: night and day.
-- **The black (OLED) button.** The night theme *is* the black one now, so the separate button is
-  gone — a stored `oled` theme folds into the night theme on the next start.
-- **The focus mode.** It could be entered but never left, so the button and the whole feature are
-  gone. Anyone who was stuck in it is released on the next start.
+A new glass look, a **reduce transparency** toggle, visible keyboard focus rings, an 11 px text floor
+and a wider tablet layout.
 
 ---
 
 ## 🐛 Fixed
 
-- **The mobile top bar stayed white in the night theme.** A selector clean-up had broken the
-  dark-surface overrides, so the header never recoloured.
-- **The reset button threw an error on the desktop** — it cleared a field the desktop does not have.
-- **The "auto" target model had no note** in any language.
-- **The category buttons stayed Arabic** after switching the language.
-- **The skills list only showed the matches**, so the shelf felt empty; now every skill is listed
-  and the matching ones move to the top.
-- **The mobile had no dynamic variables**, so `[name]` placeholders were never filled in.
-- The footers still carried a "crafted with care" line that is gone now.
+- The **target-model picker broke the three-column desktop grid**.
+- The **answer language** fell back to an Arabic "same as the task" line in every language.
+- The **history Copy button** stayed English in eight of the ten languages.
+- The mobile **offline cache could pair a new page with an old script** after an update.
+- Gap-analysis and date strings were **Arabic/English only** — now in all ten languages.
+- Three typos in the generated prompt text.
 
 ---
 
-## 🔨 Installers
+## 🔧 Under the hood
 
-Self-signed. Fingerprint (SHA-256 of the signing certificate):
+- **One shared engine** (`core.js`) builds the prompt for desktop and phone — ~1,600 duplicated lines
+  are gone, and both apps now produce exactly the same prompt.
+- `npm run golden` checks **1,674 prompts** against saved results on both apps.
+- A strict **Content Security Policy** on both pages, and the desktop window runs in the
+  **Electron sandbox**.
+- **539 UI strings** in each of the 10 languages.
+
+---
+
+## 🔒 SHA-256 checksums
 
 ```
-DB:7D:62:10:E7:54:29:B
+86937D7605324ACDF43A8A4161C7F3C701C78C512AF8BD09CDC43BA4C6BC2AE8  Prompt-Engineer-Portable-v3.1.0.exe
+F4CE844390F6BE79FD12F30CC6006899B5B27C6A050042DA909A4D0A42F3F701  Prompt-Engineer-Setup-v3.1.0.exe
+D08BCDA7A4FC5E17230FC3667777E63D7D5D69F1C36BD9D569A9A54C957BA652  Prompt-Engineer-Setup-v3.1.0.msi
 ```
 
-The Android APK uses the **same keystore as every earlier build**, which is why it upgrades in place
-and keeps Digital Asset Links working — Android shows a verified warning on install only because the
-app is not on Google Play.
+Check a download in PowerShell: `Get-FileHash .\Prompt-Engineer-Setup-v3.1.0.exe`
 
 ---
 
@@ -163,6 +106,7 @@ npm run sync       # copy the shared libraries into mobile/
 npm run build      # build installers into dist/
 npm run verify     # inspect the built package
 npm run smoke      # launch the built app and check it
+npm run golden     # check the prompt engine against the saved results
 ```
 
 No framework, no build step for the web app — just open `index.html`.

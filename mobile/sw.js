@@ -1,5 +1,5 @@
 /* Prompt Engineer — mobile service worker (offline support) */
-const CACHE = 'pe-mobile-2611291c';
+const CACHE = 'pe-mobile-9c8e7d61';
 const ASSETS = [
   './',
   './index.html',
